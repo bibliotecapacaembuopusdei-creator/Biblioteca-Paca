@@ -95,72 +95,82 @@
 
   <!-- BARRA SUPERIOR OFICIAL CENTRO UNIVERSITÁRIO DO PACAEMBU -->
   <header class="sticky top-0 z-30 bg-[#4E3E28] text-[#FAF6EE] border-b border-[#D4B06A]/35 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-2 flex items-center justify-between gap-2">
-      <button onclick="switchView('reader')" class="flex items-center gap-3 text-left group min-w-0">
-        <!-- Brasão Oficial Centro Universitário do Pacaembu (traço claro sobre marrom-terra) -->
-        <div class="w-11 h-12 shrink-0 flex items-center justify-center group-hover:scale-105 transition">
-          <svg viewBox="0 0 100 116" class="w-full h-full" fill="none" stroke="#FAF6EE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Contorno do Escudo -->
-            <path d="M12 6 H88 V62 C88 89 50 109 50 109 C50 109 12 89 12 62 Z" />
-            <!-- Chevron central -->
-            <path d="M12 58 L50 32 L88 58" />
-            <!-- 5 estrelas (3 no topo, 2 nas laterais) -->
-            <polygon points="27,14 29,19 34,19 30,22 31,27 27,24 23,27 24,22 20,19 25,19" stroke-width="2" />
-            <polygon points="50,10 52,15 57,15 53,18 54,23 50,20 46,23 47,18 43,15 48,15" stroke-width="2" />
-            <polygon points="73,14 75,19 80,19 76,22 77,27 73,24 69,27 70,22 66,19 71,19" stroke-width="2" />
-            <polygon points="22,33 24,38 29,38 25,41 26,46 22,43 18,46 19,41 15,38 20,38" stroke-width="2" />
-            <polygon points="78,33 80,38 85,38 81,41 82,46 78,43 74,46 75,41 71,38 76,38" stroke-width="2" />
-            <!-- Braço armado com armadura -->
-            <path d="M31 86 C36 76 42 70 46 69 L68 78 C73 74 75 68 71 64 L54 58" stroke-width="2.6" />
-            <path d="M44 70 L50 82 M53 73 L58 84 M36 79 L43 87" stroke-width="2.2" />
-            <!-- Alabarda / Haste do estandarte -->
-            <path d="M37 74 L30 46" stroke-width="2.6" />
-            <path d="M26 52 C26 44 33 41 36 47 L31 53 Z" stroke-width="2.2" />
-            <!-- Bandeira / Estandarte com Cruz -->
-            <path d="M33 50 L64 47 L60 56 L65 64 L36 66 Z" fill="#4E3E28" stroke-width="2.4" />
-            <path d="M47 52 V61 M42.5 56.5 H51.5" stroke-width="2.4" />
-          </svg>
-        </div>
-
-        <div class="min-w-0 leading-tight">
-          <p class="font-brand text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#E6DEC8] uppercase truncate">
-            Centro Universitário do
-          </p>
-          <div class="flex items-center gap-2">
-            <span class="font-brand text-lg sm:text-2xl font-extrabold tracking-tight text-white">PACAEMBU</span>
-            <span id="mode-badge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF6EE]/15 text-[#F3E5C8] border border-[#D4B06A]/40">
-              Biblioteca • Catálogo
-            </span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="switchView('reader')" class="flex items-center gap-3 text-left group min-w-0">
+          <!-- Brasão Oficial Centro Universitário do Pacaembu (traço claro sobre marrom-terra) -->
+          <div class="w-10 h-11 sm:w-11 sm:h-12 shrink-0 flex items-center justify-center group-hover:scale-105 transition">
+            <svg viewBox="0 0 100 116" class="w-full h-full" fill="none" stroke="#FAF6EE" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Contorno do Escudo -->
+              <path d="M12 6 H88 V62 C88 89 50 109 50 109 C50 109 12 89 12 62 Z" />
+              <!-- Chevron central -->
+              <path d="M12 58 L50 32 L88 58" />
+              <!-- 5 estrelas (3 no topo, 2 nas laterais) -->
+              <polygon points="27,14 29,19 34,19 30,22 31,27 27,24 23,27 24,22 20,19 25,19" stroke-width="2" />
+              <polygon points="50,10 52,15 57,15 53,18 54,23 50,20 46,23 47,18 43,15 48,15" stroke-width="2" />
+              <polygon points="73,14 75,19 80,19 76,22 77,27 73,24 69,27 70,22 66,19 71,19" stroke-width="2" />
+              <polygon points="22,33 24,38 29,38 25,41 26,46 22,43 18,46 19,41 15,38 20,38" stroke-width="2" />
+              <polygon points="78,33 80,38 85,38 81,41 82,46 78,43 74,46 75,41 71,38 76,38" stroke-width="2" />
+              <!-- Braço armado com armadura -->
+              <path d="M31 86 C36 76 42 70 46 69 L68 78 C73 74 75 68 71 64 L54 58" stroke-width="2.6" />
+              <path d="M44 70 L50 82 M53 73 L58 84 M36 79 L43 87" stroke-width="2.2" />
+              <!-- Alabarda / Haste do estandarte -->
+              <path d="M37 74 L30 46" stroke-width="2.6" />
+              <path d="M26 52 C26 44 33 41 36 47 L31 53 Z" stroke-width="2.2" />
+              <!-- Bandeira / Estandarte com Cruz -->
+              <path d="M33 50 L64 47 L60 56 L65 64 L36 66 Z" fill="#4E3E28" stroke-width="2.4" />
+              <path d="M47 52 V61 M42.5 56.5 H51.5" stroke-width="2.4" />
+            </svg>
           </div>
-        </div>
-      </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div class="min-w-0 leading-tight">
+            <p class="font-brand text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#E6DEC8] uppercase truncate">
+              Centro Universitário do
+            </p>
+            <div class="flex items-center gap-2">
+              <span class="font-brand text-lg sm:text-2xl font-extrabold tracking-tight text-white">PACAEMBU</span>
+              <span id="mode-badge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#FAF6EE]/15 text-[#F3E5C8] border border-[#D4B06A]/40">
+                Biblioteca • Catálogo
+              </span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Contador compacto visível apenas no celular ao lado do logo -->
+        <span id="header-count-mobile" class="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#3B2E1D] border border-[#D4B06A]/35 text-[#F3E5C8] shrink-0">
+          0 obras
+        </span>
+      </div>
+
+      <!-- Barra de Ações (espaçada e confortável no celular e desktop) -->
+      <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 pt-1.5 sm:pt-0 border-t border-[#FAF6EE]/10 sm:border-0">
         <!-- Botão Status Supabase -->
-        <button onclick="syncSupabase(true)" title="Clique para atualizar do Supabase agora" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-[#3B2E1D] border border-[#D4B06A]/35 text-[#F3E5C8] hover:border-[#D4B06A] transition">
+        <button onclick="syncSupabase(true)" title="Clique para atualizar do Supabase agora" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-xs font-medium bg-[#3B2E1D] border border-[#D4B06A]/35 text-[#F3E5C8] hover:border-[#D4B06A] transition">
           <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="sync-label" class="hidden md:inline">Conectando...</span>
           <span class="md:hidden">Ao vivo</span>
           <i data-lucide="refresh-cw" class="w-3 h-3 opacity-80"></i>
         </button>
 
-        <!-- Contador -->
+        <!-- Contador Desktop -->
         <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#3B2E1D] border border-[#D4B06A]/35 text-[#FAF6EE]">
           <span class="w-2 h-2 rounded-full bg-[#D4B06A]"></span>
           <span id="header-count">0 obras • 0 exemplares</span>
         </div>
 
-        <!-- Instalar App -->
-        <button onclick="openInstallModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#FAF6EE] text-[#4E3E28] hover:bg-[#EFE6D5] transition shadow-xs">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#9E5632]"></i>
-          <span>Instalar</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <!-- Instalar App -->
+          <button onclick="openInstallModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#FAF6EE] text-[#4E3E28] hover:bg-[#EFE6D5] transition shadow-xs">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#9E5632]"></i>
+            <span>Instalar</span>
+          </button>
 
-        <!-- Acesso Equipe / Voltar -->
-        <button id="btn-toggle-role" onclick="handleRoleButtonClick()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#3B2E1D] border border-[#D4B06A]/40 text-[#FAF6EE] hover:bg-[#634F35] transition">
-          <i id="role-icon" data-lucide="lock" class="w-3.5 h-3.5 text-[#D4B06A]"></i>
-          <span id="role-btn-text">Equipe</span>
-        </button>
+          <!-- Acesso Equipe / Voltar -->
+          <button id="btn-toggle-role" onclick="handleRoleButtonClick()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#3B2E1D] border border-[#D4B06A]/40 text-[#FAF6EE] hover:bg-[#634F35] transition">
+            <i id="role-icon" data-lucide="lock" class="w-3.5 h-3.5 text-[#D4B06A]"></i>
+            <span id="role-btn-text">Equipe</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -194,14 +204,14 @@
         <polygon points="512,225 528,225 524,212 516,212" fill="#D4B06A" />
       </svg>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-        <div class="lg:col-span-7 space-y-5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF6EE]/10 border border-[#D4B06A]/45 text-[#F3E5C8] text-xs font-medium">
             <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#D4B06A]"></i>
             <span>Biblioteca do Centro Universitário do Pacaembu</span>
           </div>
 
-          <h1 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight text-white">
+          <h1 class="font-editorial text-2xl sm:text-5xl font-bold leading-tight text-white">
             O acervo da casa ao alcance da sua leitura.
           </h1>
 
@@ -269,24 +279,24 @@
     </section>
 
     <!-- Catálogo -->
-    <section id="catalog-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <section id="catalog-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-8 space-y-6">
       <!-- Filtros por Seção -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-4">
-        <div id="reader-section-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="reader-section-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1.5"></div>
 
-        <div class="flex items-center gap-3 shrink-0">
-          <label class="inline-flex items-center gap-2 text-xs font-medium text-ink cursor-pointer select-none">
-            <input id="filter-available-only" type="checkbox" onchange="renderReaderCatalog()" class="rounded border-stone-300 text-forest focus:ring-forest" />
+        <div class="flex items-center justify-between md:justify-end gap-3 shrink-0 pt-1 md:pt-0">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-ink cursor-pointer select-none py-1">
+            <input id="filter-available-only" type="checkbox" onchange="renderReaderCatalog()" class="w-4 h-4 rounded border-stone-300 text-forest focus:ring-forest" />
             <span>Apenas disponíveis agora</span>
           </label>
-          <span id="catalog-result-badge" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-forest">
+          <span id="catalog-result-badge" class="px-3 py-1.5 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-forest">
             0 obras
           </span>
         </div>
       </div>
 
       <!-- Grade de Livros -->
-      <div id="reader-books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="reader-books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-4"></div>
 
       <!-- Estado Vazio -->
       <div id="reader-empty-state" class="hidden text-center py-14 bg-white rounded-3xl border border-stone-200 space-y-3">
@@ -890,25 +900,36 @@
   </div>
 
   <!-- Modal Instalar App -->
-  <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-cream rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+  <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cream rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4 my-auto">
       <div class="flex items-center justify-between">
         <h3 class="font-editorial text-xl font-bold text-[#3A2A1E]">Instalar Biblioteca Pacaembu</h3>
-        <button onclick="closeModal('modal-install')" class="p-1 text-muted hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button onclick="closeModal('modal-install')" class="p-1.5 text-muted hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
+
+      <!-- Prévia do Ícone da Casa que vai para a Tela Inicial -->
+      <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-stone-200">
+        <img id="install-icon-preview" src="" alt="Ícone Biblioteca Pacaembu" class="w-16 h-16 rounded-2xl border border-stone-300 shadow-xs shrink-0 object-cover" />
+        <div class="text-xs leading-relaxed">
+          <p class="font-bold text-[#3A2A1E] text-sm">Biblioteca Pacaembu</p>
+          <p class="text-muted">Atalho direto com a ilustração da casa na tela inicial do seu celular.</p>
+        </div>
+      </div>
+
+      <button id="btn-native-install" onclick="triggerNativeInstall()" class="hidden w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-semibold shadow-md transition">
+        Instalar Aplicativo Agora
+      </button>
+
       <div class="space-y-3 text-xs text-ink leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-white border border-stone-200">
           <p class="font-bold text-forest mb-1">Android (Chrome):</p>
-          <p>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito → <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>. Depois, se quiser, arraste o ícone para a barra fixa inferior da tela principal.</p>
+          <p>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador → toque em <strong>Adicionar à tela inicial</strong> (ou <strong>Instalar aplicativo</strong>).</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-white border border-stone-200">
           <p class="font-bold text-forest mb-1">iPhone / iPad (Safari):</p>
-          <p>Toque no ícone <strong>Compartilhar (□↑)</strong> na barra inferior → role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</p>
+          <p>Toque no botão <strong>Compartilhar (□↑)</strong> na barra inferior → role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</p>
         </div>
       </div>
-      <button id="btn-native-install" onclick="triggerNativeInstall()" class="hidden w-full py-3 rounded-xl bg-terracotta text-white text-xs font-semibold">
-        Instalar Agora
-      </button>
     </div>
   </div>
 
@@ -1231,6 +1252,8 @@
       const totalCopies = state.books.reduce((acc, b) => acc + (Number(b.copies) || 1), 0);
       const el = document.getElementById('header-count');
       if (el) el.textContent = `${totalWorks} obras • ${totalCopies} exemplares`;
+      const elMob = document.getElementById('header-count-mobile');
+      if (elMob) elMob.textContent = `${totalWorks} obras`;
     }
 
     function renderReaderSectionPills() {
@@ -2546,7 +2569,17 @@ Retorne APENAS um JSON válido com a estrutura:
     }
 
     // ==================== PWA MANIFESTO & INSTALAÇÃO ====================
-    function setupPwaAssets() {
+    function loadOptionalHouseImage() {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = './casa-pacaembu.jpg?v=' + Date.now();
+      });
+    }
+
+    async function setupPwaAssets() {
       try {
         const canvas = document.createElement('canvas');
         canvas.width = 512;
@@ -2559,203 +2592,257 @@ Retorne APENAS um JSON válido com a estrutura:
         ctx.roundRect(0, 0, 512, 512, 112);
         ctx.fill();
 
+        // Tenta carregar a foto oficial da casa (casa-pacaembu.jpg) se estiver no repositório; senão usa o desenho arquitetônico
+        const houseImg = await loadOptionalHouseImage();
+        if (houseImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(18, 18, 476, 332, 86);
+          ctx.clip();
+          const scale = Math.max(476 / houseImg.width, 332 / houseImg.height);
+          const drawW = houseImg.width * scale;
+          const drawH = houseImg.height * scale;
+          ctx.drawImage(houseImg, 18 + (476 - drawW) / 2, 18 + (332 - drawH) / 2, drawW, drawH);
+          ctx.restore();
+        } else {
+          // Ilustração arquitetônica detalhada da Casa do Pacaembu (mesma perspectiva da foto)
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Árvores e palmeiras à direita
+          ctx.fillStyle = '#C5D1B2';
+          ctx.beginPath();
+          ctx.arc(385, 148, 46, 0, Math.PI * 2);
+          ctx.arc(432, 186, 54, 0, Math.PI * 2);
+          ctx.arc(374, 212, 44, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#B7C6A2';
+          ctx.beginPath();
+          ctx.arc(62, 178, 36, 0, Math.PI * 2);
+          ctx.arc(95, 152, 32, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pórtico lateral esquerdo
+          ctx.fillStyle = '#DFC4A2';
+          ctx.fillRect(36, 174, 44, 96);
+          ctx.fillStyle = '#B96B48';
+          ctx.beginPath();
+          ctx.moveTo(28, 174);
+          ctx.lineTo(84, 158);
+          ctx.lineTo(84, 176);
+          ctx.lineTo(28, 184);
+          ctx.closePath();
+          ctx.fill();
+
+          // Telhado terracota principal em perspectiva
+          ctx.fillStyle = '#B96B48';
+          ctx.beginPath();
+          ctx.moveTo(64, 134);
+          ctx.lineTo(176, 36);
+          ctx.lineTo(352, 134);
+          ctx.lineTo(334, 146);
+          ctx.lineTo(176, 56);
+          ctx.lineTo(74, 146);
+          ctx.closePath();
+          ctx.fill();
+
+          // Beiral claro sob o telhado
+          ctx.fillStyle = '#F2E5CF';
+          ctx.beginPath();
+          ctx.moveTo(74, 146);
+          ctx.lineTo(176, 56);
+          ctx.lineTo(334, 146);
+          ctx.lineTo(324, 156);
+          ctx.lineTo(176, 72);
+          ctx.lineTo(82, 156);
+          ctx.closePath();
+          ctx.fill();
+
+          // Parede lateral esquerda (bloco superior creme + base alta de pedra rústica)
+          ctx.fillStyle = '#DFC4A2';
+          ctx.beginPath();
+          ctx.moveTo(82, 156);
+          ctx.lineTo(176, 72);
+          ctx.lineTo(176, 184);
+          ctx.lineTo(82, 224);
+          ctx.closePath();
+          ctx.fill();
+
+          // Parede de pedra rústica à esquerda
+          ctx.fillStyle = '#B9A487';
+          ctx.beginPath();
+          ctx.moveTo(82, 224);
+          ctx.lineTo(176, 184);
+          ctx.lineTo(176, 332);
+          ctx.lineTo(82, 312);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = '#826E55';
+          ctx.lineWidth = 1.6;
+          for (let y = 216; y <= 300; y += 21) {
+            ctx.beginPath();
+            ctx.moveTo(84, y + 14);
+            ctx.lineTo(174, y - 22);
+            ctx.stroke();
+          }
+
+          // Janela superior esquerda com veneziana aberta
+          ctx.fillStyle = '#4E5D5C';
+          ctx.fillRect(138, 110, 18, 38);
+          ctx.fillStyle = '#FAF6EE';
+          ctx.fillRect(156, 108, 12, 40);
+
+          // Grade ornamentada na parede de pedra
+          ctx.fillStyle = '#2C2216';
+          ctx.fillRect(138, 226, 20, 46);
+
+          // Fachada principal creme-arenito
+          ctx.fillStyle = '#EED7B7';
+          ctx.beginPath();
+          ctx.moveTo(176, 72);
+          ctx.lineTo(324, 156);
+          ctx.lineTo(324, 318);
+          ctx.lineTo(176, 332);
+          ctx.closePath();
+          ctx.fill();
+
+          // Janela superior central
+          ctx.fillStyle = '#FAF3E6';
+          ctx.fillRect(236, 116, 26, 38);
+
+          // Frontão neoclássico e janelas duplas com sacada de ferro
+          ctx.fillStyle = '#FAF3E6';
+          ctx.fillRect(216, 174, 66, 86);
+          ctx.fillStyle = '#3E4C4B';
+          ctx.fillRect(224, 198, 21, 60);
+          ctx.fillRect(253, 198, 21, 60);
+
+          // Grade de ferro da sacada
+          ctx.strokeStyle = '#2C2216';
+          ctx.lineWidth = 2.2;
+          ctx.strokeRect(212, 240, 74, 24);
+          for (let gx = 218; gx <= 280; gx += 7) {
+            ctx.beginPath();
+            ctx.moveTo(gx, 240);
+            ctx.lineTo(gx, 264);
+            ctx.stroke();
+          }
+
+          // Varanda envidraçada com balaustrada no topo
+          ctx.fillStyle = '#F5E4C8';
+          ctx.beginPath();
+          ctx.moveTo(298, 168);
+          ctx.lineTo(418, 206);
+          ctx.lineTo(418, 298);
+          ctx.lineTo(298, 298);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = '#9E8465';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#344241';
+          ctx.fillRect(306, 208, 48, 66);
+          ctx.fillRect(364, 214, 46, 58);
+
+          // Escadaria + voluta + degraus terracota
+          ctx.fillStyle = '#C7C9C6';
+          ctx.beginPath();
+          ctx.moveTo(274, 278);
+          ctx.lineTo(334, 278);
+          ctx.lineTo(324, 322);
+          ctx.lineTo(260, 322);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#EAD3B1';
+          ctx.beginPath();
+          ctx.roundRect(322, 268, 24, 52, 8);
+          ctx.fill();
+          ctx.strokeStyle = '#9E8465';
+          ctx.stroke();
+
+          ctx.fillStyle = '#C87D5B';
+          ctx.fillRect(194, 320, 68, 18);
+
+          // Sebes verdes e gramado
+          ctx.fillStyle = '#7F965A';
+          ctx.fillRect(268, 316, 58, 24);
+          ctx.fillRect(354, 298, 86, 22);
+          ctx.fillStyle = '#9EB377';
+          ctx.fillRect(298, 330, 174, 12);
+
+          // Dois postes clássicos à direita
+          [444, 468].forEach((px, idx) => {
+            const topY = idx === 0 ? 256 : 272;
+            ctx.strokeStyle = '#2C2216';
+            ctx.lineWidth = idx === 0 ? 4 : 3;
+            ctx.beginPath();
+            ctx.moveTo(px, topY + 12);
+            ctx.lineTo(px, 334);
+            ctx.stroke();
+            ctx.fillStyle = '#FAF6EE';
+            ctx.beginPath();
+            ctx.moveTo(px - 7, topY);
+            ctx.lineTo(px + 7, topY);
+            ctx.lineTo(px + 5, topY + 12);
+            ctx.lineTo(px - 5, topY + 12);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        // Moldura externa elegante
         ctx.strokeStyle = '#3A2A1E';
         ctx.lineWidth = 10;
         ctx.beginPath();
         ctx.roundRect(14, 14, 484, 484, 100);
         ctx.stroke();
 
-        // Ilustração arquitetônica da Casa do Pacaembu em perspectiva
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        // Copa das árvores ao fundo (verde sálvia aquarelado)
-        ctx.fillStyle = '#B7C6A2';
-        ctx.beginPath();
-        ctx.arc(385, 155, 48, 0, Math.PI * 2);
-        ctx.arc(425, 195, 52, 0, Math.PI * 2);
-        ctx.arc(365, 215, 44, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#9DB084';
-        ctx.beginPath();
-        ctx.arc(82, 74, 34, 0, Math.PI * 2);
-        ctx.arc(118, 66, 30, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Telhado terracota em perspectiva
-        ctx.fillStyle = '#B96B48';
-        ctx.beginPath();
-        ctx.moveTo(52, 112);
-        ctx.lineTo(132, 54);
-        ctx.lineTo(352, 178);
-        ctx.lineTo(335, 188);
-        ctx.lineTo(132, 74);
-        ctx.lineTo(52, 130);
-        ctx.closePath();
-        ctx.fill();
-
-        // Parede lateral esquerda (bloco superior creme + base de pedra rústica)
-        ctx.fillStyle = '#DFC4A2';
-        ctx.beginPath();
-        ctx.moveTo(54, 128);
-        ctx.lineTo(128, 76);
-        ctx.lineTo(128, 174);
-        ctx.lineTo(54, 210);
-        ctx.closePath();
-        ctx.fill();
-
-        // Base de pedra rústica à esquerda
-        ctx.fillStyle = '#B9A487';
-        ctx.beginPath();
-        ctx.moveTo(54, 210);
-        ctx.lineTo(128, 174);
-        ctx.lineTo(128, 326);
-        ctx.lineTo(54, 310);
-        ctx.closePath();
-        ctx.fill();
-
-        // Linhas das pedras rústicas
-        ctx.strokeStyle = '#8E795E';
-        ctx.lineWidth = 1.6;
-        for (let y = 205; y <= 295; y += 22) {
-          ctx.beginPath();
-          ctx.moveTo(56, y + 14);
-          ctx.lineTo(126, y - 16);
-          ctx.stroke();
-        }
-
-        // Janela superior esquerda
-        ctx.fillStyle = '#4E5D5C';
-        ctx.fillRect(92, 102, 16, 34);
+        // Faixa inferior limpa com "Biblioteca Pacaembu" escrito embaixo
         ctx.fillStyle = '#FAF6EE';
-        ctx.fillRect(108, 100, 10, 36);
-
-        // Fachada principal creme-arenito
-        ctx.fillStyle = '#EED7B7';
-        ctx.beginPath();
-        ctx.moveTo(128, 76);
-        ctx.lineTo(256, 148);
-        ctx.lineTo(256, 314);
-        ctx.lineTo(128, 326);
-        ctx.closePath();
-        ctx.fill();
-
-        // Frontão e janelas duplas ornamentadas com sacada de ferro
-        ctx.fillStyle = '#FAF3E6';
-        ctx.fillRect(160, 176, 62, 76);
-        ctx.fillStyle = '#3E4C4B';
-        ctx.fillRect(167, 192, 20, 56);
-        ctx.fillRect(195, 192, 20, 56);
-
-        // Grade de ferro da sacada
-        ctx.strokeStyle = '#2C2216';
-        ctx.lineWidth = 2.2;
-        ctx.strokeRect(156, 232, 70, 22);
-        for (let gx = 162; gx <= 220; gx += 7) {
-          ctx.beginPath();
-          ctx.moveTo(gx, 232);
-          ctx.lineTo(gx, 254);
-          ctx.stroke();
-        }
-
-        // Varanda envidraçada à direita
-        ctx.fillStyle = '#F5E4C8';
-        ctx.beginPath();
-        ctx.moveTo(246, 162);
-        ctx.lineTo(384, 206);
-        ctx.lineTo(384, 294);
-        ctx.lineTo(246, 294);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#9E8465';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Vidros escuros da varanda
-        ctx.fillStyle = '#344241';
-        ctx.fillRect(256, 208, 52, 62);
-        ctx.fillRect(322, 214, 52, 56);
-
-        // Escadaria central + voluta decorativa + degraus terracota
-        ctx.fillStyle = '#C7C9C6';
-        ctx.beginPath();
-        ctx.moveTo(222, 274);
-        ctx.lineTo(286, 274);
-        ctx.lineTo(276, 316);
-        ctx.lineTo(208, 316);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.strokeStyle = '#7C8280';
-        ctx.lineWidth = 1.8;
-        for (let sy = 282; sy <= 310; sy += 7) {
-          ctx.beginPath();
-          ctx.moveTo(216, sy);
-          ctx.lineTo(280, sy);
-          ctx.stroke();
-        }
-
-        // Voluta de pedra ao lado da escada
-        ctx.fillStyle = '#EAD3B1';
-        ctx.beginPath();
-        ctx.roundRect(274, 266, 26, 48, 8);
-        ctx.fill();
-        ctx.strokeStyle = '#9E8465';
-        ctx.stroke();
-
-        // Degraus inferiores em terracota
-        ctx.fillStyle = '#C87D5B';
-        ctx.fillRect(148, 314, 66, 18);
-
-        // Sebes verdes e gramado
-        ctx.fillStyle = '#7F965A';
-        ctx.fillRect(216, 310, 62, 24);
-        ctx.fillRect(312, 294, 96, 22);
-        ctx.fillStyle = '#9EB377';
-        ctx.fillRect(250, 326, 198, 12);
-
-        // Poste clássico à direita
-        ctx.strokeStyle = '#2C2216';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(426, 264);
-        ctx.lineTo(426, 330);
-        ctx.stroke();
-        ctx.fillStyle = '#FAF6EE';
-        ctx.beginPath();
-        ctx.moveTo(418, 250);
-        ctx.lineTo(434, 250);
-        ctx.lineTo(431, 264);
-        ctx.lineTo(421, 264);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-
-        // Texto "Biblioteca Pacaembu" escrito embaixo da casa
+        ctx.fillRect(24, 344, 464, 144);
         ctx.fillStyle = '#3A2A1E';
         ctx.textAlign = 'center';
-        ctx.font = '700 46px "Playfair Display", Georgia, serif';
-        ctx.fillText('Biblioteca', 256, 396);
-        ctx.fillText('Pacaembu', 256, 446);
+        ctx.font = '700 44px "Playfair Display", Georgia, serif';
+        ctx.fillText('Biblioteca', 256, 398);
+        ctx.fillText('Pacaembu', 256, 448);
 
         const iconUrl = canvas.toDataURL('image/png');
         document.getElementById('pwa-apple-icon').href = iconUrl;
         document.getElementById('pwa-favicon').href = iconUrl;
+        const previewEl = document.getElementById('install-icon-preview');
+        if (previewEl) previewEl.src = iconUrl;
 
+        // Data URI (mais compatível com Chrome Android e Safari iOS do que blob:)
         const manifest = {
           name: 'Biblioteca Pacaembu — Centro Universitário do Pacaembu',
           short_name: 'Biblioteca Pacaembu',
           start_url: getPublicCatalogUrl(),
+          scope: './',
           display: 'standalone',
+          orientation: 'portrait',
           background_color: '#FAF6EE',
           theme_color: '#4E3E28',
-          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
         };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+        document.getElementById('pwa-manifest').href =
+          'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+
+        // Registra Service Worker leve para habilitar instalação nativa no Chrome/Android
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          const swCode = `self.addEventListener('fetch', function(e) {});`;
+          const swUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
       } catch (_) {}
     }
 
