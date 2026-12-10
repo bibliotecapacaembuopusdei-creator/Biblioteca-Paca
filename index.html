@@ -2569,13 +2569,18 @@ Retorne APENAS um JSON válido com a estrutura:
     }
 
     // ==================== PWA MANIFESTO & INSTALAÇÃO ====================
-    function loadOptionalHouseImage() {
+    function loadOptionalIconImage(srcList) {
       return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = './casa-pacaembu.jpg?v=' + Date.now();
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= srcList.length) return resolve(null);
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve({ img, name: srcList[idx] });
+          img.onerror = () => { idx++; tryNext(); };
+          img.src = srcList[idx] + '?v=' + Date.now();
+        };
+        tryNext();
       });
     }
 
@@ -2586,232 +2591,243 @@ Retorne APENAS um JSON válido com a estrutura:
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // Fundo marfim claro (#FAF6EE) com borda arredondada marrom-café (#3A2A1E)
-        ctx.fillStyle = '#FAF6EE';
-        ctx.beginPath();
-        ctx.roundRect(0, 0, 512, 512, 112);
-        ctx.fill();
-
-        // Tenta carregar a foto oficial da casa (casa-pacaembu.jpg) se estiver no repositório; senão usa o desenho arquitetônico
-        const houseImg = await loadOptionalHouseImage();
-        if (houseImg) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(18, 18, 476, 332, 86);
-          ctx.clip();
-          const scale = Math.max(476 / houseImg.width, 332 / houseImg.height);
-          const drawW = houseImg.width * scale;
-          const drawH = houseImg.height * scale;
-          ctx.drawImage(houseImg, 18 + (476 - drawW) / 2, 18 + (332 - drawH) / 2, drawW, drawH);
-          ctx.restore();
+        // Se o ícone pronto (icone-pacaembu.png / .jpg) estiver no repositório, usa ele diretamente
+        const readyIcon = await loadOptionalIconImage(['./icone-pacaembu.png', './icone-pacaembu.jpg']);
+        if (readyIcon) {
+          ctx.drawImage(readyIcon.img, 0, 0, 512, 512);
         } else {
-          // Ilustração arquitetônica detalhada da Casa do Pacaembu (mesma perspectiva da foto)
-          ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-
-          // Árvores e palmeiras à direita
-          ctx.fillStyle = '#C5D1B2';
-          ctx.beginPath();
-          ctx.arc(385, 148, 46, 0, Math.PI * 2);
-          ctx.arc(432, 186, 54, 0, Math.PI * 2);
-          ctx.arc(374, 212, 44, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#B7C6A2';
-          ctx.beginPath();
-          ctx.arc(62, 178, 36, 0, Math.PI * 2);
-          ctx.arc(95, 152, 32, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Pórtico lateral esquerdo
-          ctx.fillStyle = '#DFC4A2';
-          ctx.fillRect(36, 174, 44, 96);
-          ctx.fillStyle = '#B96B48';
-          ctx.beginPath();
-          ctx.moveTo(28, 174);
-          ctx.lineTo(84, 158);
-          ctx.lineTo(84, 176);
-          ctx.lineTo(28, 184);
-          ctx.closePath();
-          ctx.fill();
-
-          // Telhado terracota principal em perspectiva
-          ctx.fillStyle = '#B96B48';
-          ctx.beginPath();
-          ctx.moveTo(64, 134);
-          ctx.lineTo(176, 36);
-          ctx.lineTo(352, 134);
-          ctx.lineTo(334, 146);
-          ctx.lineTo(176, 56);
-          ctx.lineTo(74, 146);
-          ctx.closePath();
-          ctx.fill();
-
-          // Beiral claro sob o telhado
-          ctx.fillStyle = '#F2E5CF';
-          ctx.beginPath();
-          ctx.moveTo(74, 146);
-          ctx.lineTo(176, 56);
-          ctx.lineTo(334, 146);
-          ctx.lineTo(324, 156);
-          ctx.lineTo(176, 72);
-          ctx.lineTo(82, 156);
-          ctx.closePath();
-          ctx.fill();
-
-          // Parede lateral esquerda (bloco superior creme + base alta de pedra rústica)
-          ctx.fillStyle = '#DFC4A2';
-          ctx.beginPath();
-          ctx.moveTo(82, 156);
-          ctx.lineTo(176, 72);
-          ctx.lineTo(176, 184);
-          ctx.lineTo(82, 224);
-          ctx.closePath();
-          ctx.fill();
-
-          // Parede de pedra rústica à esquerda
-          ctx.fillStyle = '#B9A487';
-          ctx.beginPath();
-          ctx.moveTo(82, 224);
-          ctx.lineTo(176, 184);
-          ctx.lineTo(176, 332);
-          ctx.lineTo(82, 312);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.strokeStyle = '#826E55';
-          ctx.lineWidth = 1.6;
-          for (let y = 216; y <= 300; y += 21) {
-            ctx.beginPath();
-            ctx.moveTo(84, y + 14);
-            ctx.lineTo(174, y - 22);
-            ctx.stroke();
-          }
-
-          // Janela superior esquerda com veneziana aberta
-          ctx.fillStyle = '#4E5D5C';
-          ctx.fillRect(138, 110, 18, 38);
+          // Fundo marfim claro (#FAF6EE)
           ctx.fillStyle = '#FAF6EE';
-          ctx.fillRect(156, 108, 12, 40);
-
-          // Grade ornamentada na parede de pedra
-          ctx.fillStyle = '#2C2216';
-          ctx.fillRect(138, 226, 20, 46);
-
-          // Fachada principal creme-arenito
-          ctx.fillStyle = '#EED7B7';
           ctx.beginPath();
-          ctx.moveTo(176, 72);
-          ctx.lineTo(324, 156);
-          ctx.lineTo(324, 318);
-          ctx.lineTo(176, 332);
-          ctx.closePath();
+          ctx.roundRect(0, 0, 512, 512, 112);
           ctx.fill();
 
-          // Janela superior central
-          ctx.fillStyle = '#FAF3E6';
-          ctx.fillRect(236, 116, 26, 38);
-
-          // Frontão neoclássico e janelas duplas com sacada de ferro
-          ctx.fillStyle = '#FAF3E6';
-          ctx.fillRect(216, 174, 66, 86);
-          ctx.fillStyle = '#3E4C4B';
-          ctx.fillRect(224, 198, 21, 60);
-          ctx.fillRect(253, 198, 21, 60);
-
-          // Grade de ferro da sacada
-          ctx.strokeStyle = '#2C2216';
-          ctx.lineWidth = 2.2;
-          ctx.strokeRect(212, 240, 74, 24);
-          for (let gx = 218; gx <= 280; gx += 7) {
+          const houseAsset = await loadOptionalIconImage(['./casa-pacaembu.jpg', './casa-pacaembu.png']);
+          if (houseAsset) {
+            ctx.save();
             ctx.beginPath();
-            ctx.moveTo(gx, 240);
-            ctx.lineTo(gx, 264);
-            ctx.stroke();
-          }
+            ctx.roundRect(28, 28, 456, 310, 76);
+            ctx.clip();
+            const scale = Math.max(456 / houseAsset.img.width, 310 / houseAsset.img.height);
+            const drawW = houseAsset.img.width * scale;
+            const drawH = houseAsset.img.height * scale;
+            ctx.drawImage(houseAsset.img, 28 + (456 - drawW) / 2, 28 + (310 - drawH) / 2, drawW, drawH);
+            ctx.restore();
+          } else {
+            // Ilustração arquitetônica da Casa do Pacaembu
+            ctx.save();
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
-          // Varanda envidraçada com balaustrada no topo
-          ctx.fillStyle = '#F5E4C8';
-          ctx.beginPath();
-          ctx.moveTo(298, 168);
-          ctx.lineTo(418, 206);
-          ctx.lineTo(418, 298);
-          ctx.lineTo(298, 298);
-          ctx.closePath();
-          ctx.fill();
-          ctx.strokeStyle = '#9E8465';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.fillStyle = '#344241';
-          ctx.fillRect(306, 208, 48, 66);
-          ctx.fillRect(364, 214, 46, 58);
-
-          // Escadaria + voluta + degraus terracota
-          ctx.fillStyle = '#C7C9C6';
-          ctx.beginPath();
-          ctx.moveTo(274, 278);
-          ctx.lineTo(334, 278);
-          ctx.lineTo(324, 322);
-          ctx.lineTo(260, 322);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = '#EAD3B1';
-          ctx.beginPath();
-          ctx.roundRect(322, 268, 24, 52, 8);
-          ctx.fill();
-          ctx.strokeStyle = '#9E8465';
-          ctx.stroke();
-
-          ctx.fillStyle = '#C87D5B';
-          ctx.fillRect(194, 320, 68, 18);
-
-          // Sebes verdes e gramado
-          ctx.fillStyle = '#7F965A';
-          ctx.fillRect(268, 316, 58, 24);
-          ctx.fillRect(354, 298, 86, 22);
-          ctx.fillStyle = '#9EB377';
-          ctx.fillRect(298, 330, 174, 12);
-
-          // Dois postes clássicos à direita
-          [444, 468].forEach((px, idx) => {
-            const topY = idx === 0 ? 256 : 272;
-            ctx.strokeStyle = '#2C2216';
-            ctx.lineWidth = idx === 0 ? 4 : 3;
+            // Árvores e palmeiras à direita
+            ctx.fillStyle = '#C5D1B2';
             ctx.beginPath();
-            ctx.moveTo(px, topY + 12);
-            ctx.lineTo(px, 334);
-            ctx.stroke();
-            ctx.fillStyle = '#FAF6EE';
+            ctx.arc(385, 152, 42, 0, Math.PI * 2);
+            ctx.arc(428, 186, 48, 0, Math.PI * 2);
+            ctx.arc(374, 212, 40, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#B7C6A2';
             ctx.beginPath();
-            ctx.moveTo(px - 7, topY);
-            ctx.lineTo(px + 7, topY);
-            ctx.lineTo(px + 5, topY + 12);
-            ctx.lineTo(px - 5, topY + 12);
+            ctx.arc(68, 182, 32, 0, Math.PI * 2);
+            ctx.arc(98, 156, 28, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Pórtico lateral esquerdo
+            ctx.fillStyle = '#DFC4A2';
+            ctx.fillRect(44, 178, 40, 90);
+            ctx.fillStyle = '#B96B48';
+            ctx.beginPath();
+            ctx.moveTo(36, 178);
+            ctx.lineTo(88, 162);
+            ctx.lineTo(88, 178);
+            ctx.lineTo(36, 186);
             ctx.closePath();
             ctx.fill();
+
+            // Telhado terracota principal em perspectiva
+            ctx.fillStyle = '#B96B48';
+            ctx.beginPath();
+            ctx.moveTo(70, 140);
+            ctx.lineTo(176, 48);
+            ctx.lineTo(346, 140);
+            ctx.lineTo(328, 152);
+            ctx.lineTo(176, 68);
+            ctx.lineTo(80, 152);
+            ctx.closePath();
+            ctx.fill();
+
+            // Beiral claro sob o telhado
+            ctx.fillStyle = '#F2E5CF';
+            ctx.beginPath();
+            ctx.moveTo(80, 152);
+            ctx.lineTo(176, 68);
+            ctx.lineTo(328, 152);
+            ctx.lineTo(318, 162);
+            ctx.lineTo(176, 82);
+            ctx.lineTo(88, 162);
+            ctx.closePath();
+            ctx.fill();
+
+            // Parede lateral esquerda
+            ctx.fillStyle = '#DFC4A2';
+            ctx.beginPath();
+            ctx.moveTo(88, 162);
+            ctx.lineTo(176, 82);
+            ctx.lineTo(176, 188);
+            ctx.lineTo(88, 224);
+            ctx.closePath();
+            ctx.fill();
+
+            // Parede de pedra rústica à esquerda
+            ctx.fillStyle = '#B9A487';
+            ctx.beginPath();
+            ctx.moveTo(88, 224);
+            ctx.lineTo(176, 188);
+            ctx.lineTo(176, 326);
+            ctx.lineTo(88, 308);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.strokeStyle = '#826E55';
+            ctx.lineWidth = 1.5;
+            for (let y = 216; y <= 296; y += 20) {
+              ctx.beginPath();
+              ctx.moveTo(90, y + 12);
+              ctx.lineTo(174, y - 20);
+              ctx.stroke();
+            }
+
+            // Janela superior esquerda com veneziana
+            ctx.fillStyle = '#4E5D5C';
+            ctx.fillRect(140, 118, 16, 34);
+            ctx.fillStyle = '#FAF6EE';
+            ctx.fillRect(156, 116, 11, 36);
+
+            // Grade ornamentada na pedra
+            ctx.fillStyle = '#2C2216';
+            ctx.fillRect(140, 226, 18, 44);
+
+            // Fachada principal creme-arenito
+            ctx.fillStyle = '#EED7B7';
+            ctx.beginPath();
+            ctx.moveTo(176, 82);
+            ctx.lineTo(318, 162);
+            ctx.lineTo(318, 314);
+            ctx.lineTo(176, 326);
+            ctx.closePath();
+            ctx.fill();
+
+            // Janela superior central
+            ctx.fillStyle = '#FAF3E6';
+            ctx.fillRect(234, 122, 24, 36);
+
+            // Frontão neoclássico e janelas duplas
+            ctx.fillStyle = '#FAF3E6';
+            ctx.fillRect(216, 176, 62, 82);
+            ctx.fillStyle = '#3E4C4B';
+            ctx.fillRect(224, 198, 19, 56);
+            ctx.fillRect(251, 198, 19, 56);
+
+            // Grade de ferro da sacada
+            ctx.strokeStyle = '#2C2216';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(212, 238, 70, 22);
+            for (let gx = 218; gx <= 276; gx += 7) {
+              ctx.beginPath();
+              ctx.moveTo(gx, 238);
+              ctx.lineTo(gx, 260);
+              ctx.stroke();
+            }
+
+            // Varanda envidraçada
+            ctx.fillStyle = '#F5E4C8';
+            ctx.beginPath();
+            ctx.moveTo(294, 170);
+            ctx.lineTo(410, 206);
+            ctx.lineTo(410, 294);
+            ctx.lineTo(294, 294);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#9E8465';
+            ctx.lineWidth = 2;
             ctx.stroke();
-          });
-          ctx.restore();
+
+            ctx.fillStyle = '#344241';
+            ctx.fillRect(302, 208, 44, 62);
+            ctx.fillRect(358, 214, 44, 56);
+
+            // Escadaria + voluta + degraus terracota
+            ctx.fillStyle = '#C7C9C6';
+            ctx.beginPath();
+            ctx.moveTo(272, 274);
+            ctx.lineTo(328, 274);
+            ctx.lineTo(318, 318);
+            ctx.lineTo(258, 318);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#EAD3B1';
+            ctx.beginPath();
+            ctx.roundRect(316, 264, 22, 50, 8);
+            ctx.fill();
+            ctx.strokeStyle = '#9E8465';
+            ctx.stroke();
+
+            ctx.fillStyle = '#C87D5B';
+            ctx.fillRect(194, 316, 64, 16);
+
+            // Sebes verdes e gramado
+            ctx.fillStyle = '#7F965A';
+            ctx.fillRect(266, 312, 54, 22);
+            ctx.fillRect(348, 294, 82, 20);
+            ctx.fillStyle = '#9EB377';
+            ctx.fillRect(296, 324, 166, 12);
+
+            // Dois postes clássicos à direita
+            [436, 460].forEach((px, idx) => {
+              const topY = idx === 0 ? 254 : 268;
+              ctx.strokeStyle = '#2C2216';
+              ctx.lineWidth = idx === 0 ? 3.8 : 2.8;
+              ctx.beginPath();
+              ctx.moveTo(px, topY + 11);
+              ctx.lineTo(px, 328);
+              ctx.stroke();
+              ctx.fillStyle = '#FAF6EE';
+              ctx.beginPath();
+              ctx.moveTo(px - 6, topY);
+              ctx.lineTo(px + 6, topY);
+              ctx.lineTo(px + 4, topY + 11);
+              ctx.lineTo(px - 4, topY + 11);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+            });
+            ctx.restore();
+          }
+
+          // Faixa inferior limpa com "Biblioteca Pacaembu" escrita embaixo
+          ctx.fillStyle = '#FAF6EE';
+          ctx.fillRect(34, 338, 444, 140);
+          ctx.fillStyle = '#3A2A1E';
+          ctx.textAlign = 'center';
+          ctx.font = '700 44px "Playfair Display", Georgia, serif';
+          ctx.fillText('Biblioteca', 256, 394);
+          ctx.fillText('Pacaembu', 256, 444);
+
+          // Dupla moldura arredondada (externa marrom-café + interna terracota, igual à imagem enviada)
+          ctx.strokeStyle = '#3A2A1E';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.roundRect(14, 14, 484, 484, 102);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#9E5632';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(26, 26, 460, 460, 90);
+          ctx.stroke();
         }
-
-        // Moldura externa elegante
-        ctx.strokeStyle = '#3A2A1E';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.roundRect(14, 14, 484, 484, 100);
-        ctx.stroke();
-
-        // Faixa inferior limpa com "Biblioteca Pacaembu" escrito embaixo
-        ctx.fillStyle = '#FAF6EE';
-        ctx.fillRect(24, 344, 464, 144);
-        ctx.fillStyle = '#3A2A1E';
-        ctx.textAlign = 'center';
-        ctx.font = '700 44px "Playfair Display", Georgia, serif';
-        ctx.fillText('Biblioteca', 256, 398);
-        ctx.fillText('Pacaembu', 256, 448);
 
         const iconUrl = canvas.toDataURL('image/png');
         document.getElementById('pwa-apple-icon').href = iconUrl;
