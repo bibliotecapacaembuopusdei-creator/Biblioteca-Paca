@@ -593,6 +593,27 @@
             <textarea id="new-sinopse" rows="2" placeholder="Breve descrição do conteúdo da obra..."
               class="w-full rounded-xl bg-paca-cream border border-paca-sand px-3.5 py-2.5 text-sm"></textarea>
           </div>
+          <div class="sm:col-span-2 lg:col-span-3 bg-paca-cream/80 rounded-2xl p-3.5 border border-paca-sand/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img id="new-capa-preview" src="" alt="Capa" class="hidden w-12 h-16 rounded-lg object-cover border border-paca-sand shrink-0 bg-white" />
+              <div class="min-w-0 flex-1">
+                <label class="block text-xs font-bold text-paca-brown mb-1">Capa do Livro (Foto ou Busca no Google)</label>
+                <input id="new-capa-url" type="text" oninput="updateCoverPreview('new-capa-url', 'new-capa-preview')"
+                  placeholder="Link automático da capa ou tire foto..."
+                  class="w-full rounded-xl bg-white border border-paca-sand px-3 py-1.5 text-xs" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" onclick="searchBookCoverGoogle('new')"
+                class="px-3.5 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/60 text-paca-brown text-xs font-semibold border border-paca-sand transition">
+                Buscar Capa no Google
+              </button>
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-white hover:bg-paca-stone text-paca-brown text-xs font-semibold border border-paca-sand transition">
+                <span>Foto da Capa</span>
+                <input type="file" accept="image/*" onchange="attachPhotoAsCover(event, 'new-capa-url', 'new-capa-preview')" class="hidden" />
+              </label>
+            </div>
+          </div>
           <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
             <button type="submit"
               class="px-6 py-3 rounded-xl bg-paca-brown hover:bg-paca-dark text-white font-semibold text-sm shadow-md transition">
@@ -774,6 +795,108 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL EDITAR LIVRO (EQUIPE) ==================== -->
+  <div id="modal-edit-book" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-paca-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-paca-sand max-h-[92vh] flex flex-col">
+      <div class="bg-paca-brown text-paca-cream px-6 py-4 flex items-center justify-between border-b-2 border-paca-gold/50">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-paca-sand">Edição Catalográfica</p>
+          <h3 class="font-serif-title text-xl font-bold text-white">Editar Dados da Obra</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-edit-book')" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-paca-cream">✕</button>
+      </div>
+
+      <form onsubmit="handleEditBookSubmit(event)" class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto">
+        <input id="edit-book-id" type="hidden" />
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-paca-brown mb-1">Título da Obra *</label>
+          <input id="edit-titulo" type="text" required
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">Autor *</label>
+          <input id="edit-autor" type="text" required
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">Seção / Categoria</label>
+          <select id="edit-secao" class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm">
+            <option value="Vida Espiritual">Vida Espiritual</option>
+            <option value="Filosofia">Filosofia</option>
+            <option value="História">História</option>
+            <option value="Educação">Educação</option>
+            <option value="Literatura">Literatura</option>
+            <option value="Literatura Grega">Literatura Grega</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">Código da Lombada *</label>
+          <input id="edit-codigo" type="text" required
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm uppercase" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">ISBN</label>
+          <input id="edit-isbn" type="text"
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">Estante</label>
+          <select id="edit-estante" class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm">
+            <option value="Estante 1">Estante 1</option>
+            <option value="Estante 2">Estante 2</option>
+            <option value="Estante 3">Estante 3</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">Prateleira (1 a 10)</label>
+          <input id="edit-prateleira" type="number" min="1" max="15" required
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-paca-brown mb-1">Total de Exemplares</label>
+          <input id="edit-total" type="number" min="1" max="50" required
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label class="block text-xs font-bold text-paca-brown mb-1">Sinopse / Palavras-chave</label>
+          <textarea id="edit-sinopse" rows="2"
+            class="w-full rounded-xl bg-white border border-paca-sand px-3.5 py-2.5 text-sm"></textarea>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl p-3.5 border border-paca-sand/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="edit-capa-preview" src="" alt="Capa" class="hidden w-12 h-16 rounded-lg object-cover border border-paca-sand shrink-0" />
+            <div class="min-w-0 flex-1">
+              <label class="block text-xs font-bold text-paca-brown mb-1">Capa do Livro (Foto ou Busca no Google)</label>
+              <input id="edit-capa-url" type="text" oninput="updateCoverPreview('edit-capa-url', 'edit-capa-preview')"
+                placeholder="Link da capa ou foto..."
+                class="w-full rounded-xl bg-paca-cream border border-paca-sand px-3 py-1.5 text-xs" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="searchBookCoverGoogle('edit')"
+              class="px-3.5 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/60 text-paca-brown text-xs font-semibold border border-paca-sand transition">
+              Buscar Capa no Google
+            </button>
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-paca-cream hover:bg-paca-stone text-paca-brown text-xs font-semibold border border-paca-sand transition">
+              <span>Foto da Capa</span>
+              <input type="file" accept="image/*" onchange="attachPhotoAsCover(event, 'edit-capa-url', 'edit-capa-preview')" class="hidden" />
+            </label>
+          </div>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3 flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-edit-book')"
+            class="px-4 py-2.5 rounded-xl border border-paca-sand text-paca-brown text-xs sm:text-sm font-semibold hover:bg-paca-stone transition">
+            Cancelar
+          </button>
+          <button type="submit"
+            class="px-6 py-2.5 rounded-xl bg-paca-terra hover:bg-[#864626] text-white text-xs sm:text-sm font-semibold shadow-md transition">
+            Salvar Alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL INSTALAR APLICATIVO ==================== -->
   <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-paca-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-paca-sand">
@@ -941,7 +1064,8 @@
             total: Math.max(1, Number(r.total) || 1),
             emprestados: Math.max(0, Number(r.emprestados) || 0),
             isbn: r.isbn || '',
-            sinopse: r.sinopse || ''
+            sinopse: r.sinopse || '',
+            capa_url: r.capa_url || ''
           }));
           localStorage.setItem(STORAGE_KEYS.books, JSON.stringify(state.books));
         } else if (state.books.length === 0) {
@@ -980,7 +1104,8 @@
           total: Number(book.total) || 1,
           emprestados: Number(book.emprestados) || 0,
           isbn: book.isbn || '',
-          sinopse: book.sinopse || ''
+          sinopse: book.sinopse || '',
+          capa_url: book.capa_url || ''
         };
         if (isNew) {
           const inserted = await supabaseRequest('livros', {
@@ -1086,12 +1211,15 @@
           <article onclick="openBookDetail('${escapeHtml(book.id)}')"
             class="bg-white rounded-3xl p-4 border border-paca-sand/70 hover:border-paca-terra/60 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-4">
             <div class="flex gap-3.5">
-              <div style="background-color:${style.color}"
-                class="book-spine w-14 h-20 rounded-xl text-white flex flex-col items-center justify-between p-2 shrink-0 text-center">
-                <span class="text-[10px] opacity-80">✦</span>
-                <span class="text-[10px] font-extrabold leading-tight tracking-tight">${escapeHtml(book.codigo)}</span>
-                <span class="w-4 h-0.5 bg-white/40 rounded-full"></span>
-              </div>
+              ${book.capa_url
+                ? `<img src="${escapeHtml(book.capa_url)}" alt="${escapeHtml(book.titulo)}" onerror="this.style.display='none'" class="book-spine w-14 h-20 rounded-xl object-cover border border-paca-sand/70 shrink-0 bg-paca-cream" />`
+                : `<div style="background-color:${style.color}"
+                    class="book-spine w-14 h-20 rounded-xl text-white flex flex-col items-center justify-between p-2 shrink-0 text-center">
+                    <span class="text-[10px] opacity-80">✦</span>
+                    <span class="text-[10px] font-extrabold leading-tight tracking-tight">${escapeHtml(book.codigo)}</span>
+                    <span class="w-4 h-0.5 bg-white/40 rounded-full"></span>
+                  </div>`
+              }
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-paca-cream text-paca-brown border border-paca-sand/70 truncate">
@@ -1132,8 +1260,14 @@
       document.getElementById('detail-badge-secao').textContent = book.secao;
       document.getElementById('detail-titulo').textContent = book.titulo;
       document.getElementById('detail-autor').textContent = book.autor;
-      document.getElementById('detail-spine-code').textContent = book.codigo;
-      document.getElementById('detail-spine-box').style.backgroundColor = style.color;
+      const spineBox = document.getElementById('detail-spine-box');
+      if (book.capa_url) {
+        spineBox.style.backgroundColor = 'transparent';
+        spineBox.innerHTML = `<img src="${escapeHtml(book.capa_url)}" alt="${escapeHtml(book.titulo)}" class="w-full h-full object-cover rounded-xl" />`;
+      } else {
+        spineBox.style.backgroundColor = style.color;
+        spineBox.innerHTML = `<span class="text-[10px] text-paca-gold">✦</span><span id="detail-spine-code" class="text-[10px] font-extrabold leading-tight">${escapeHtml(book.codigo)}</span><span class="w-4 h-0.5 bg-white/40 rounded-full"></span>`;
+      }
       document.getElementById('detail-local').textContent = `${book.estante} • Prateleira ${book.prateleira}`;
 
       const dispEl = document.getElementById('detail-disp');
@@ -1428,6 +1562,11 @@
                 class="px-3 py-1.5 rounded-xl bg-paca-stone text-paca-brown text-xs font-semibold hover:bg-paca-sand/60 disabled:opacity-40 transition">
                 Devolver
               </button>
+              <button type="button" onclick="openEditBookModal('${escapeHtml(book.id)}')" title="Editar obra"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-paca-sand bg-paca-cream hover:bg-paca-stone text-paca-brown text-xs font-semibold transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <span>Editar</span>
+              </button>
               <button type="button" onclick="deleteBookFromCloud('${escapeHtml(book.id)}')" title="Remover obra"
                 class="p-2 rounded-xl text-stone-400 hover:text-red-700 hover:bg-red-50 transition">
                 ✕
@@ -1436,6 +1575,51 @@
           </div>
         `;
       }).join('');
+    }
+
+    function openEditBookModal(bookId) {
+      const book = state.books.find(b => String(b.id) === String(bookId));
+      if (!book) return;
+      document.getElementById('edit-book-id').value = book.id;
+      document.getElementById('edit-titulo').value = book.titulo || '';
+      document.getElementById('edit-autor').value = book.autor || '';
+      document.getElementById('edit-secao').value = SECTION_STYLES[book.secao] ? book.secao : 'Vida Espiritual';
+      document.getElementById('edit-codigo').value = book.codigo || '';
+      document.getElementById('edit-isbn').value = book.isbn || '';
+      document.getElementById('edit-estante').value = book.estante || 'Estante 1';
+      document.getElementById('edit-prateleira').value = Number(book.prateleira) || 1;
+      document.getElementById('edit-total').value = Math.max(1, Number(book.total) || 1);
+      document.getElementById('edit-sinopse').value = book.sinopse || '';
+      document.getElementById('edit-capa-url').value = book.capa_url || '';
+      updateCoverPreview('edit-capa-url', 'edit-capa-preview');
+      document.getElementById('modal-edit-book').classList.remove('hidden');
+    }
+
+    async function handleEditBookSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-book-id').value;
+      const book = state.books.find(b => String(b.id) === String(id));
+      if (!book) return;
+
+      const newTotal = Math.max(1, Number(document.getElementById('edit-total').value) || 1);
+      book.titulo = document.getElementById('edit-titulo').value.trim();
+      book.autor = document.getElementById('edit-autor').value.trim();
+      book.secao = document.getElementById('edit-secao').value;
+      book.codigo = document.getElementById('edit-codigo').value.trim().toUpperCase();
+      book.isbn = document.getElementById('edit-isbn').value.trim();
+      book.estante = document.getElementById('edit-estante').value;
+      book.prateleira = Math.max(1, Number(document.getElementById('edit-prateleira').value) || 1);
+      book.total = newTotal;
+      book.emprestados = Math.min(newTotal, Math.max(0, Number(book.emprestados) || 0));
+      book.sinopse = document.getElementById('edit-sinopse').value.trim();
+      book.capa_url = document.getElementById('edit-capa-url').value.trim();
+
+      closeModal('modal-edit-book');
+      renderAdminBooks();
+      renderCategoryPills();
+      renderCatalog();
+      await persistBookToCloud(book, false);
+      showToast('Dados da obra atualizados com sucesso!');
     }
 
     async function adjustLoan(bookId, delta) {
@@ -1474,16 +1658,125 @@
         prateleira: Number(document.getElementById('new-prateleira').value) || 1,
         total: Math.max(1, Number(document.getElementById('new-total').value) || 1),
         emprestados: 0,
-        sinopse: document.getElementById('new-sinopse').value.trim()
+        sinopse: document.getElementById('new-sinopse').value.trim(),
+        capa_url: document.getElementById('new-capa-url').value.trim()
       };
       state.books.unshift(newBook);
       await persistBookToCloud(newBook, true);
       document.getElementById('create-book-form').reset();
+      updateCoverPreview('new-capa-url', 'new-capa-preview');
       autoSuggestCode();
       renderCatalog();
       renderCategoryPills();
       showToast('Livro cadastrado com sucesso!');
       switchAdminTab('loans');
+    }
+
+    function updateCoverPreview(inputId, previewId) {
+      const url = (document.getElementById(inputId)?.value || '').trim();
+      const img = document.getElementById(previewId);
+      if (!img) return;
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+      } else {
+        img.classList.add('hidden');
+      }
+    }
+
+    function compressCoverFileToDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 280;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.78));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function attachPhotoAsCover(event, inputId, previewId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      compressCoverFileToDataUrl(file, (dataUrl) => {
+        const input = document.getElementById(inputId);
+        if (input) input.value = dataUrl;
+        updateCoverPreview(inputId, previewId);
+        showToast('Foto da capa anexada!');
+      });
+    }
+
+    async function searchBookCoverGoogle(mode) {
+      const titulo = (document.getElementById(`${mode}-titulo`)?.value || '').trim();
+      const autor = (document.getElementById(`${mode}-autor`)?.value || '').trim();
+      const isbn = (document.getElementById(`${mode}-isbn`)?.value || '').replace(/[^0-9Xx]/g, '');
+      if (!isbn && !titulo && !autor) {
+        return showToast('Digite o título, autor ou ISBN antes de buscar a capa.');
+      }
+      showToast('Buscando capa (Google Books & acervos antigos)...');
+
+      const applyFoundCover = (url, sourceName) => {
+        const secureUrl = url.replace(/^http:\/\//i, 'https://');
+        document.getElementById(`${mode}-capa-url`).value = secureUrl;
+        updateCoverPreview(`${mode}-capa-url`, `${mode}-capa-preview`);
+        showToast(`Capa encontrada (${sourceName})!`);
+      };
+
+      try {
+        // 1) Busca em múltiplas consultas no Google Books (ISBN exato -> Título+Autor -> Título amplo para edições antigas/Quadrante/Cultor de Livros)
+        const queries = [];
+        if (isbn) queries.push(`isbn:${isbn}`);
+        if (titulo && autor) queries.push(`intitle:${titulo}+inauthor:${autor}`);
+        if (titulo || autor) queries.push(`${titulo} ${autor}`.trim());
+        if (titulo) queries.push(titulo);
+
+        for (const q of queries) {
+          const res = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=10`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const found = (data.items || []).find(
+            it => it.volumeInfo?.imageLinks?.thumbnail || it.volumeInfo?.imageLinks?.smallThumbnail
+          );
+          const rawThumb = found?.volumeInfo?.imageLinks?.thumbnail || found?.volumeInfo?.imageLinks?.smallThumbnail || '';
+          if (rawThumb) {
+            return applyFoundCover(rawThumb, 'Google Books');
+          }
+        }
+
+        // 2) Fallback para Open Library (excelente para livros antigos e edições fora de catálogo)
+        if (isbn) {
+          const olIsbnRes = await fetch(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);
+          if (olIsbnRes.ok) {
+            const olData = await olIsbnRes.json();
+            const coverObj = olData[`ISBN:${isbn}`]?.cover;
+            const olCover = coverObj?.medium || coverObj?.large || coverObj?.small;
+            if (olCover) return applyFoundCover(olCover, 'Open Library');
+          }
+        }
+
+        if (titulo) {
+          const olSearchUrl = `https://openlibrary.org/search.json?title=${encodeURIComponent(titulo)}${autor ? `&author=${encodeURIComponent(autor)}` : ''}&limit=8`;
+          const olSearchRes = await fetch(olSearchUrl);
+          if (olSearchRes.ok) {
+            const olSearchData = await olSearchRes.json();
+            const docWithCover = (olSearchData.docs || []).find(d => d.cover_i);
+            if (docWithCover?.cover_i) {
+              return applyFoundCover(`https://covers.openlibrary.org/b/id/${docWithCover.cover_i}-M.jpg`, 'Open Library');
+            }
+          }
+        }
+
+        showToast('Capa não encontrada online para esta edição antiga — use o botão "Foto da Capa" ao lado!');
+      } catch (e) {
+        showToast('Erro ao consultar capas online.');
+      }
     }
 
     async function lookupIsbnOnline() {
@@ -1498,7 +1791,12 @@
         if (info.title) document.getElementById('new-titulo').value = info.title;
         if (info.authors?.length) document.getElementById('new-autor').value = info.authors.join(', ');
         if (info.description) document.getElementById('new-sinopse').value = info.description.slice(0, 320);
-        showToast('Dados preenchidos pelo ISBN!');
+        const thumb = info.imageLinks?.thumbnail || info.imageLinks?.smallThumbnail;
+        if (thumb) {
+          document.getElementById('new-capa-url').value = thumb.replace(/^http:\/\//i, 'https://');
+          updateCoverPreview('new-capa-url', 'new-capa-preview');
+        }
+        showToast('Dados e capa preenchidos pelo ISBN!');
       } catch (e) {
         showToast('Erro ao consultar ISBN online.');
       }
@@ -1567,6 +1865,10 @@
     async function handleCoverAiUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
+      compressCoverFileToDataUrl(file, (dataUrl) => {
+        document.getElementById('new-capa-url').value = dataUrl;
+        updateCoverPreview('new-capa-url', 'new-capa-preview');
+      });
       showToast('Lendo capa do livro com IA Gemini...');
       const reader = new FileReader();
       reader.onload = async () => {
@@ -1857,42 +2159,22 @@ Responda APENAS com um array JSON puro no formato:
       }
     }
 
-    // Converte icone-pacaembu.jpeg em PNG 192x192 e 512x512 via Blob URL (suportado pelo Chrome para instalação nativa 1-clique)
+    // Prepara ícones PNG de alta nitidez para atalho Apple/Favicon sem sobrescrever o manifest.json estático (que o Chrome exige para instalação nativa)
     function buildPngManifestFromHouseIcon() {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
         try {
-          const toPngBlobUrl = (size) => new Promise((resolve) => {
+          const toPngDataUrl = (size) => {
             const c = document.createElement('canvas');
             c.width = size;
             c.height = size;
             const ctx = c.getContext('2d');
             ctx.drawImage(img, 0, 0, size, size);
-            c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : c.toDataURL('image/png')), 'image/png');
-          });
-          Promise.all([toPngBlobUrl(192), toPngBlobUrl(512)]).then(([png192, png512]) => {
-            document.getElementById('dynamic-favicon')?.setAttribute('href', png192);
-            document.getElementById('dynamic-apple-icon')?.setAttribute('href', png512);
-            const manifestObj = {
-              id: '/Biblioteca-Paca/',
-              name: 'Biblioteca Pacaembu — Centro Universitário do Pacaembu',
-              short_name: 'Biblioteca Pacaembu',
-              description: 'Catálogo e localização do acervo da Biblioteca do Centro Universitário do Pacaembu',
-              start_url: LIVE_SITE_URL,
-              scope: LIVE_SITE_URL,
-              display: 'standalone',
-              orientation: 'portrait',
-              background_color: '#FAF6EE',
-              theme_color: '#4E3E28',
-              icons: [
-                { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-                { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' }
-              ]
-            };
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-            document.getElementById('dynamic-manifest')?.setAttribute('href', URL.createObjectURL(manifestBlob));
-          });
+            return c.toDataURL('image/png');
+          };
+          document.getElementById('dynamic-favicon')?.setAttribute('href', toPngDataUrl(192));
+          document.getElementById('dynamic-apple-icon')?.setAttribute('href', toPngDataUrl(512));
         } catch (e) {}
       };
       img.src = './icone-pacaembu.jpeg';
