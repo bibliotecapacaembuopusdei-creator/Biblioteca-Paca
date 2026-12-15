@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Biblioteca Pacaembu" />
   <title>Biblioteca Pacaembu — Centro Universitário do Pacaembu</title>
 
-  <link rel="manifest" href="./manifest.json" />
+  <link id="dynamic-manifest" rel="manifest" href="./manifest.json" />
   <link id="dynamic-favicon" rel="icon" type="image/jpeg" href="./icone-pacaembu.jpeg" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="./icone-pacaembu.jpeg" />
 
@@ -193,13 +193,64 @@
 
   <!-- ==================== VISÃO PÚBLICA DO LEITOR ==================== -->
   <main id="view-reader" class="flex-1">
-    <!-- Banner Principal -->
+    <!-- Banner Principal com Estrutura Arquitetônica da Casa do Pacaembu -->
     <section class="hero-arch-bg text-paca-cream border-b-4 border-paca-gold/60">
+      <!-- Desenho Arquitetônico da Casa do Pacaembu ao Fundo -->
+      <svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMax slice"
+        class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.13] stroke-paca-sand fill-none"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Telhado em perspectiva -->
+        <polyline points="70,175 265,55 595,165" />
+        <polyline points="85,185 265,72 580,176" />
+        <polyline points="545,190 675,160 795,215" />
+        <!-- Bloco esquerdo em pedra -->
+        <polygon points="115,175 265,92 265,395 115,355" />
+        <line x1="115" y1="230" x2="265" y2="175" />
+        <!-- Textura cantaria de pedra -->
+        <line x1="115" y1="265" x2="265" y2="215" />
+        <line x1="115" y1="305" x2="265" y2="262" />
+        <line x1="165" y1="212" x2="165" y2="368" />
+        <line x1="215" y1="194" x2="215" y2="382" />
+        <!-- Janela lateral com veneziana -->
+        <rect x="172" y="135" width="34" height="44" />
+        <line x1="189" y1="135" x2="189" y2="179" />
+        <!-- Fachada principal creme -->
+        <polygon points="265,92 555,185 555,395 265,395" />
+        <!-- Janela superior ornamental -->
+        <rect x="372" y="148" width="44" height="52" />
+        <path d="M362,216 Q394,196 426,216" />
+        <!-- Duas portas-balcão com gradil de ferro -->
+        <path d="M342,320 V248 Q360,232 378,248 V320" />
+        <path d="M402,320 V248 Q420,232 438,248 V320" />
+        <rect x="332" y="294" width="118" height="32" />
+        <line x1="352" y1="294" x2="352" y2="326" />
+        <line x1="372" y1="294" x2="372" y2="326" />
+        <line x1="392" y1="294" x2="392" y2="326" />
+        <line x1="412" y1="294" x2="412" y2="326" />
+        <line x1="432" y1="294" x2="432" y2="326" />
+        <!-- Varanda avançada + platibanda -->
+        <polygon points="485,205 635,175 765,225 620,255" />
+        <rect x="492" y="245" width="128" height="92" />
+        <polygon points="620,245 758,225 758,325 620,337" />
+        <!-- Escadaria + voluta clássica -->
+        <line x1="468" y1="342" x2="545" y2="342" />
+        <line x1="458" y1="354" x2="545" y2="354" />
+        <line x1="448" y1="366" x2="545" y2="366" />
+        <line x1="438" y1="378" x2="545" y2="378" />
+        <path d="M555,365 C555,320 595,315 595,345 C595,362 575,365 575,350" />
+        <!-- Poste clássico do jardim -->
+        <line x1="815" y1="275" x2="815" y2="395" stroke-width="2.4" />
+        <polygon points="804,252 826,252 822,275 808,275" />
+        <line x1="50" y1="395" x2="860" y2="395" />
+      </svg>
+
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
         <!-- Coluna Esquerda: Busca -->
         <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-paca-sand/30 text-paca-sand text-xs font-medium">
-            <span>🏛️</span>
+            <svg class="w-3.5 h-3.5 text-paca-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 10h16M6 10v8m4-8v8m4-8v8m4-8v8M12 3l9 7H3l9-7z"/>
+            </svg>
             <span>Acervo das 3 Estantes • Localização Exata</span>
           </div>
 
@@ -263,7 +314,10 @@
 
             <button type="button" onclick="runLiteraryAdvisor()"
               class="w-full py-3 px-4 rounded-xl bg-paca-brown hover:bg-paca-dark text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-md">
-              <span>🪄 Recomendar Livros do Acervo</span>
+              <svg class="w-4 h-4 text-paca-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+              <span>Recomendar Livros do Acervo</span>
             </button>
 
             <div id="ai-recommendation-box" class="hidden pt-2 border-t border-paca-sand/60 space-y-2"></div>
@@ -296,43 +350,65 @@
   <!-- ==================== PAINEL DO BIBLIOTECÁRIO (EQUIPE) ==================== -->
   <section id="view-librarian" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
     <!-- Cabeçalho do Painel -->
-    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-paca-sand/70 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 text-xs font-semibold text-paca-terra uppercase tracking-wider">
-          <span>Área Restrita • Equipe</span>
+    <div class="bg-paca-brown text-paca-cream rounded-3xl p-5 sm:p-7 border border-paca-gold/30 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-12 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 100 118" class="w-full h-full stroke-paca-cream fill-none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 10 H88 V64 C88 89 50 108 50 108 C50 108 12 89 12 64 Z" />
+            <polyline points="12,56 50,33 88,56" />
+            <polygon points="27,18 29,23 34,23 30,26 31,31 27,28 23,31 24,26 20,23 25,23" stroke-width="2.1"/>
+            <polygon points="50,14 52,19 57,19 53,22 54,27 50,24 46,27 47,22 43,19 48,19" stroke-width="2.1"/>
+            <polygon points="73,18 75,23 80,23 76,26 77,31 73,28 69,31 70,26 66,23 71,23" stroke-width="2.1"/>
+            <polygon points="24,35 26,40 31,40 27,43 28,48 24,45 20,48 21,43 17,40 22,40" stroke-width="2.1"/>
+            <polygon points="76,35 78,40 83,40 79,43 80,48 76,45 72,48 73,43 69,40 74,40" stroke-width="2.1"/>
+            <line x1="30" y1="86" x2="43" y2="49" stroke-width="2.8" />
+            <path d="M40,51 L35,46 L45,44 L44,53 Z" stroke-width="2.2" />
+            <path d="M43,53 L69,55 L65,62 L70,68 L41,67 Z" stroke-width="2.3" />
+            <path d="M53,57 V64 M49.5,60.5 H56.5" stroke-width="2.1" />
+            <path d="M32,81 Q44,75 51,83 Q61,74 71,79 L68,90 Q58,86 50,94 Q41,87 30,89 Z" stroke-width="2.4" />
+          </svg>
         </div>
-        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-paca-ink mt-0.5">Gestão da Biblioteca Pacaembu</h2>
-        <p class="text-xs sm:text-sm text-stone-600 mt-1">Cadastre obras por foto da prateleira, ISBN ou capa e controle empréstimos em tempo real.</p>
+        <div>
+          <p class="text-[11px] font-semibold text-paca-sand uppercase tracking-[0.16em]">Administração do Acervo</p>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-white">Painel da Biblioteca Pacaembu</h2>
+        </div>
       </div>
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="switchView('reader')"
-          class="px-4 py-2.5 rounded-xl border border-paca-sand text-paca-brown hover:bg-paca-stone text-xs sm:text-sm font-semibold transition">
-          ← Ver Catálogo Público
+          class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-paca-cream border border-white/15 text-xs sm:text-sm font-semibold transition">
+          ← Catálogo Público
         </button>
         <button type="button" onclick="logoutLibrarian()"
-          class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-700 hover:text-red-700 text-xs sm:text-sm font-semibold transition">
+          class="px-4 py-2.5 rounded-xl bg-paca-terra hover:bg-[#864626] text-white text-xs sm:text-sm font-semibold transition shadow-sm">
           Sair
         </button>
       </div>
     </div>
 
+    <!-- Indicadores Rápidos do Painel -->
+    <div id="admin-kpi-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
     <!-- Abas de Navegação do Painel -->
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
       <button type="button" id="tab-btn-loans" onclick="switchAdminTab('loans')"
-        class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paca-brown text-white shadow-sm shrink-0">
-        📚 Acervo &amp; Empréstimos
+        class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paca-brown text-white shadow-sm shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Acervo &amp; Empréstimos</span>
       </button>
       <button type="button" id="tab-btn-shelf-batch" onclick="switchAdminTab('shelf-batch')"
-        class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0">
-        📸 Foto da Prateleira (Lote + Planilha)
+        class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+        <span>Foto da Prateleira (Lote + Planilha)</span>
       </button>
       <button type="button" id="tab-btn-add" onclick="switchAdminTab('add')"
-        class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0">
-        ➕ Cadastrar Livro Individual
+        class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span>Cadastrar Livro Individual</span>
       </button>
       <button type="button" id="tab-btn-settings" onclick="switchAdminTab('settings')"
-        class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0">
-        ⚙️ Cartaz QR &amp; Chave IA
+        class="admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+        <span>Cartaz QR &amp; Chave IA</span>
       </button>
     </div>
 
@@ -361,7 +437,8 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/50 text-paca-brown text-xs font-semibold border border-paca-sand transition">
-              <span>📊 Carregar Planilha (.xlsx / .csv)</span>
+              <svg class="w-4 h-4 text-paca-terra" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>Carregar Planilha (.xlsx / .csv)</span>
               <input type="file" accept=".xlsx,.xls,.csv" onchange="handleSpreadsheetUpload(event)" class="hidden" />
             </label>
             <button type="button" id="btn-import-sheet-direct" onclick="importSpreadsheetDirectly()"
@@ -405,7 +482,8 @@
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <label class="flex-1 cursor-pointer flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-paca-terra hover:bg-[#864626] text-white font-semibold text-sm shadow-md transition text-center">
-            <span>📷 Tirar Foto ou Escolher Foto da Prateleira</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+            <span>Tirar Foto ou Escolher Foto da Prateleira</span>
             <input type="file" accept="image/*" onchange="processShelfBatchPhoto(event)" class="hidden" />
           </label>
         </div>
@@ -439,11 +517,13 @@
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="toggleIsbnScanner()"
-              class="px-3.5 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/60 text-paca-brown text-xs font-semibold border border-paca-sand">
-              ║▌║ Escanear ISBN
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/60 text-paca-brown text-xs font-semibold border border-paca-sand">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 8v8m4-8v8m4-8v8"/></svg>
+              <span>Escanear ISBN</span>
             </button>
-            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-paca-terra hover:bg-[#864626] text-white text-xs font-semibold shadow-sm">
-              <span>✨ Ler Capa com IA</span>
+            <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-paca-terra hover:bg-[#864626] text-white text-xs font-semibold shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>Ler Capa com IA</span>
               <input type="file" accept="image/*" onchange="handleCoverAiUpload(event)" class="hidden" />
             </label>
           </div>
@@ -524,47 +604,84 @@
     </div>
 
     <!-- ABA 4: CARTAZ QR & CHAVE IA -->
-    <div id="admin-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div id="admin-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Configuração Chave Gemini -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-paca-sand/70 shadow-sm space-y-4">
-        <h3 class="font-serif-title text-xl font-bold text-paca-ink">Chave Gemini IA (Leitura de Capas &amp; Prateleiras)</h3>
-        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-          Cole abaixo sua chave do <strong>Google AI Studio</strong> (começa com <code class="bg-paca-cream px-1.5 py-0.5 rounded">AQ.Ab8RN...</code> ou <code class="bg-paca-cream px-1.5 py-0.5 rounded">AIzaSy...</code>). Ela fica salva apenas neste aparelho.
-        </p>
+      <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-paca-sand/70 shadow-sm space-y-5">
+        <div>
+          <h3 class="font-serif-title text-xl font-bold text-paca-ink">Chave Gemini IA (Leitura de Capas &amp; Prateleiras)</h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mt-1">
+            Cole abaixo sua chave do <strong>Google AI Studio</strong> (começa com <code class="bg-paca-cream px-1.5 py-0.5 rounded">AQ.Ab8RN...</code> ou <code class="bg-paca-cream px-1.5 py-0.5 rounded">AIzaSy...</code>). Ela fica armazenada apenas neste aparelho.
+          </p>
+        </div>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="gemini-key-input" type="password" placeholder="Cole sua chave Gemini aqui..."
-            class="flex-1 rounded-xl bg-paca-cream border border-paca-sand px-4 py-2.5 text-sm focus:outline-none" />
+            class="flex-1 rounded-xl bg-paca-cream border border-paca-sand px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-paca-terra/40" />
           <button type="button" onclick="saveGeminiKey()"
-            class="px-5 py-2.5 rounded-xl bg-paca-terra hover:bg-[#864626] text-white font-semibold text-sm transition">
+            class="px-5 py-2.5 rounded-xl bg-paca-terra hover:bg-[#864626] text-white font-semibold text-sm transition shrink-0">
             Salvar Chave IA
           </button>
         </div>
 
-        <div class="pt-4 border-t border-stone-100 space-y-2.5">
+        <div class="pt-4 border-t border-stone-100 space-y-3">
           <h4 class="font-bold text-sm text-paca-ink">Sincronização &amp; Backup</h4>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="syncFromCloud(true)"
-              class="px-4 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/60 text-paca-brown text-xs font-semibold">
+              class="px-4 py-2 rounded-xl bg-paca-stone hover:bg-paca-sand/60 text-paca-brown text-xs font-semibold transition">
               Forçar Sincronização Agora
             </button>
             <button type="button" onclick="downloadJsonBackup()"
-              class="px-4 py-2 rounded-xl border border-paca-sand text-paca-brown text-xs font-semibold hover:bg-paca-cream">
+              class="px-4 py-2 rounded-xl border border-paca-sand text-paca-brown text-xs font-semibold hover:bg-paca-cream transition">
               Baixar Backup JSON
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Cartaz QR para Imprimir -->
-      <div id="printable-qr-poster" class="bg-white rounded-3xl p-6 border-2 border-paca-brown/25 shadow-sm flex flex-col items-center text-center space-y-4">
-        <p class="font-brand-title text-[11px] tracking-[0.2em] uppercase text-paca-terra font-bold">Centro Universitário do Pacaembu</p>
-        <h3 class="font-serif-title text-2xl font-bold text-paca-ink">Biblioteca Pacaembu</h3>
-        <p class="text-xs text-stone-600 max-w-xs">Aponte a câmera do celular para consultar o acervo, disponibilidade e localização nas estantes.</p>
-        <div id="qrcode-container" class="p-4 bg-white rounded-2xl border border-paca-sand shadow-inner"></div>
-        <p class="text-[11px] text-stone-500 break-all max-w-xs" id="qr-url-caption"></p>
+      <!-- Cartaz QR Oficial com Brasão do Pacaembu -->
+      <div class="lg:col-span-6 space-y-3">
+        <div id="printable-qr-poster" class="bg-paca-cream rounded-3xl overflow-hidden border-2 border-paca-brown shadow-md">
+          <!-- Faixa Superior Institucional com Brasão -->
+          <div class="bg-paca-brown text-paca-cream px-6 py-5 flex items-center justify-center gap-3.5 border-b-4 border-paca-gold">
+            <div class="w-11 h-12 shrink-0">
+              <svg viewBox="0 0 100 118" class="w-full h-full stroke-paca-cream fill-none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 10 H88 V64 C88 89 50 108 50 108 C50 108 12 89 12 64 Z" />
+                <polyline points="12,56 50,33 88,56" />
+                <polygon points="27,18 29,23 34,23 30,26 31,31 27,28 23,31 24,26 20,23 25,23" stroke-width="2.1"/>
+                <polygon points="50,14 52,19 57,19 53,22 54,27 50,24 46,27 47,22 43,19 48,19" stroke-width="2.1"/>
+                <polygon points="73,18 75,23 80,23 76,26 77,31 73,28 69,31 70,26 66,23 71,23" stroke-width="2.1"/>
+                <polygon points="24,35 26,40 31,40 27,43 28,48 24,45 20,48 21,43 17,40 22,40" stroke-width="2.1"/>
+                <polygon points="76,35 78,40 83,40 79,43 80,48 76,45 72,48 73,43 69,40 74,40" stroke-width="2.1"/>
+                <line x1="30" y1="86" x2="43" y2="49" stroke-width="2.8" />
+                <path d="M40,51 L35,46 L45,44 L44,53 Z" stroke-width="2.2" />
+                <path d="M43,53 L69,55 L65,62 L70,68 L41,67 Z" stroke-width="2.3" />
+                <path d="M53,57 V64 M49.5,60.5 H56.5" stroke-width="2.1" />
+                <path d="M32,81 Q44,75 51,83 Q61,74 71,79 L68,90 Q58,86 50,94 Q41,87 30,89 Z" stroke-width="2.4" />
+              </svg>
+            </div>
+            <div class="text-left">
+              <p class="font-brand-title text-[10px] tracking-[0.18em] uppercase text-paca-sand">Centro Universitário do</p>
+              <p class="font-brand-title font-extrabold text-xl tracking-wide text-white leading-tight">PACAEMBU</p>
+              <p class="text-[11px] text-paca-gold font-semibold">Biblioteca • Catálogo Digital</p>
+            </div>
+          </div>
+
+          <!-- Corpo do Cartaz -->
+          <div class="p-6 flex flex-col items-center text-center space-y-4">
+            <h3 class="font-serif-title text-xl font-bold text-paca-ink">Consulte o Acervo pelo Celular</h3>
+            <p class="text-xs text-stone-600 max-w-xs leading-relaxed">
+              Aponte a câmera para o QR Code abaixo e encontre na hora o título, a disponibilidade e a prateleira exata nas 3 estantes.
+            </p>
+            <div class="p-4 bg-white rounded-2xl border-2 border-paca-terra/40 shadow-sm">
+              <div id="qrcode-container"></div>
+            </div>
+            <p class="text-[11px] font-mono text-paca-brown/80 break-all max-w-xs" id="qr-url-caption"></p>
+          </div>
+        </div>
+
         <button type="button" onclick="window.print()"
-          class="px-5 py-2.5 rounded-xl bg-paca-brown text-white text-xs font-semibold hover:bg-paca-dark transition">
-          🖨️ Imprimir Cartaz QR
+          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-paca-brown text-white text-xs sm:text-sm font-semibold hover:bg-paca-dark transition shadow-sm">
+          <svg class="w-4 h-4 text-paca-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Imprimir Cartaz com Brasão</span>
         </button>
       </div>
     </div>
@@ -572,88 +689,121 @@
 
   <!-- ==================== MODAL DETALHES DO LIVRO ==================== -->
   <div id="modal-book-detail" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-paca-cream rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-paca-sand space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="detail-badge-secao" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-paca-brown text-paca-cream"></span>
-          <h3 id="detail-titulo" class="font-serif-title text-2xl font-bold text-paca-ink mt-2"></h3>
-          <p id="detail-autor" class="text-sm text-stone-600 font-medium"></p>
+    <div class="bg-paca-cream rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-paca-sand max-h-[90vh] flex flex-col">
+      <!-- Cabeçalho Clássico com Lombada da Obra -->
+      <div class="bg-paca-brown text-paca-cream p-5 sm:p-6 flex items-start justify-between gap-4 border-b-2 border-paca-gold/50">
+        <div class="flex items-start gap-4 min-w-0">
+          <div id="detail-spine-box" class="book-spine w-14 h-20 rounded-xl bg-paca-terra text-white flex flex-col items-center justify-between p-2 shrink-0 text-center border border-white/15">
+            <span class="text-[10px] text-paca-gold">✦</span>
+            <span id="detail-spine-code" class="text-[10px] font-extrabold leading-tight"></span>
+            <span class="w-4 h-0.5 bg-white/40 rounded-full"></span>
+          </div>
+          <div class="min-w-0">
+            <span id="detail-badge-secao" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-paca-gold/20 text-paca-sand border border-paca-gold/30"></span>
+            <h3 id="detail-titulo" class="font-serif-title text-xl sm:text-2xl font-bold text-white mt-1.5 leading-snug"></h3>
+            <p id="detail-autor" class="text-xs sm:text-sm text-paca-sand/90 font-medium mt-0.5"></p>
+          </div>
         </div>
-        <button type="button" onclick="closeModal('modal-book-detail')" class="p-2 rounded-full hover:bg-paca-stone text-stone-500">✕</button>
+        <button type="button" onclick="closeModal('modal-book-detail')" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-paca-cream shrink-0">✕</button>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-        <div class="bg-white p-3 rounded-2xl border border-paca-sand/60">
-          <p class="text-stone-400">Código</p>
-          <p id="detail-codigo" class="font-bold text-paca-ink text-sm mt-0.5"></p>
+      <!-- Corpo da Ficha e Localização -->
+      <div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+        <!-- Faixa de Localização e Status -->
+        <div class="bg-white rounded-2xl p-4 border border-paca-sand/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-paca-terra/10 text-paca-terra flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Onde encontrar na sala</p>
+              <p id="detail-local" class="font-bold text-paca-ink text-sm sm:text-base"></p>
+            </div>
+          </div>
+          <div class="sm:text-right">
+            <span id="detail-disp" class="inline-block text-xs font-bold px-3 py-1.5 rounded-full"></span>
+          </div>
         </div>
-        <div class="bg-white p-3 rounded-2xl border border-paca-sand/60">
-          <p class="text-stone-400">Localização</p>
-          <p id="detail-local" class="font-bold text-paca-terra text-sm mt-0.5"></p>
+
+        <!-- Mapa Visual das 3 Estantes com Prateleiras Numeradas -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-paca-sand/80 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-paca-brown uppercase tracking-wider">Planta das 3 Estantes da Sala</p>
+              <p class="text-[11px] text-stone-500">Contagem das prateleiras de cima (1) para baixo (10)</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-paca-terra/10 text-paca-terra border border-paca-terra/25 shrink-0">
+              <span class="w-2 h-2 rounded-full bg-paca-terra animate-pulse"></span>
+              <span>Localização</span>
+            </span>
+          </div>
+          <div id="detail-shelf-map" class="grid grid-cols-3 gap-2.5 sm:gap-3.5"></div>
         </div>
-        <div class="bg-white p-3 rounded-2xl border border-paca-sand/60 col-span-2 sm:col-span-1">
-          <p class="text-stone-400">Disponibilidade</p>
-          <p id="detail-disp" class="font-bold text-sm mt-0.5"></p>
+
+        <!-- Resumo da Obra -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-paca-brown">Sobre a Obra</p>
+          <p id="detail-sinopse" class="text-xs sm:text-sm text-stone-700 leading-relaxed bg-white p-4 rounded-2xl border border-paca-sand/60"></p>
         </div>
       </div>
-
-      <!-- Mapa Visual das 3 Estantes -->
-      <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 space-y-2.5">
-        <p class="text-xs font-bold text-paca-brown">Mapa Visual das Estantes da Sala</p>
-        <div id="detail-shelf-map" class="grid grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <p id="detail-sinopse" class="text-xs sm:text-sm text-stone-700 leading-relaxed bg-white/70 p-3.5 rounded-2xl border border-paca-sand/40"></p>
     </div>
   </div>
 
-  <!-- ==================== MODAL LOGIN EQUIPE ==================== -->
+  <!-- ==================== MODAL LOGIN DA EQUIPE ==================== -->
   <div id="modal-login" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <form onsubmit="handleLibrarianLogin(event)" class="bg-paca-cream rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-paca-sand space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-serif-title text-xl font-bold text-paca-ink">Acesso da Equipe</h3>
-        <button type="button" onclick="closeModal('modal-login')" class="p-1.5 rounded-full hover:bg-paca-stone text-stone-500">✕</button>
+    <div class="bg-paca-cream rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-paca-sand">
+      <div class="bg-paca-brown text-paca-cream px-6 py-5 flex items-center justify-between border-b-2 border-paca-gold/50">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-paca-sand">Acesso Restrito</p>
+          <h3 class="font-serif-title text-xl font-bold text-white">Painel da Equipe</h3>
+        </div>
+        <button type="button" onclick="closeModal('modal-login')" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-paca-cream">✕</button>
       </div>
-      <p class="text-xs text-stone-600">Digite a senha institucional da Biblioteca Pacaembu para gerenciar o acervo.</p>
-      <input id="librarian-pin-input" type="password" required placeholder="Senha da equipe..."
-        class="w-full rounded-xl bg-white border border-paca-sand px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-paca-terra/40" />
-      <p id="login-error-msg" class="hidden text-xs text-red-600 font-semibold"></p>
-      <button type="submit" class="w-full py-3 rounded-xl bg-paca-brown hover:bg-paca-dark text-white font-semibold text-sm transition">
-        Entrar no Painel
-      </button>
-    </form>
+      <form onsubmit="handleLibrarianLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label for="librarian-pin-input" class="block text-xs font-bold text-paca-brown mb-1.5">Senha Institucional da Biblioteca</label>
+          <input id="librarian-pin-input" type="password" required placeholder="Digite a senha..."
+            class="w-full rounded-xl bg-white border border-paca-sand px-4 py-3 text-sm text-paca-ink focus:outline-none focus:ring-2 focus:ring-paca-terra/40" />
+        </div>
+        <p id="login-error-msg" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-paca-terra hover:bg-[#864626] text-white font-semibold text-sm shadow-md transition">
+          Entrar no Painel
+        </button>
+      </form>
+    </div>
   </div>
 
-  <!-- ==================== MODAL INSTALAR APP (PWA) ==================== -->
+  <!-- ==================== MODAL INSTALAR APLICATIVO ==================== -->
   <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-paca-cream rounded-3xl max-w-md w-full p-6 shadow-2xl border border-paca-sand space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-serif-title text-xl font-bold text-paca-ink">Instalar Biblioteca Pacaembu</h3>
-        <button type="button" onclick="closeModal('modal-install')" class="p-1.5 rounded-full hover:bg-paca-stone text-stone-500">✕</button>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 flex items-center gap-3.5">
-        <img src="./icone-pacaembu.jpeg" alt="Ícone Biblioteca Pacaembu"
-          onerror="this.style.display='none'"
-          class="w-16 h-16 rounded-2xl object-cover border border-paca-sand shadow-sm shrink-0" />
-        <div>
-          <p class="font-bold text-sm text-paca-ink">Biblioteca Pacaembu</p>
-          <p class="text-xs text-stone-600 mt-0.5">Atalho direto com a ilustração da casa na tela inicial do seu celular.</p>
+    <div class="bg-paca-cream rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-paca-sand">
+      <div class="bg-paca-brown text-paca-cream px-6 py-5 flex items-center justify-between border-b-2 border-paca-gold/50">
+        <div class="flex items-center gap-3">
+          <img src="./icone-pacaembu.jpeg" alt="Biblioteca Pacaembu" class="w-11 h-11 rounded-2xl object-cover border border-paca-gold/50 bg-paca-cream" />
+          <div>
+            <h3 class="font-serif-title text-lg font-bold text-white leading-tight">Biblioteca Pacaembu</h3>
+            <p class="text-[11px] text-paca-sand">Atalho direto na tela inicial</p>
+          </div>
         </div>
+        <button type="button" onclick="closeModal('modal-install')" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-paca-cream">✕</button>
       </div>
 
-      <button type="button" onclick="triggerNativeInstall()"
-        class="w-full py-3.5 px-4 rounded-2xl bg-paca-terra hover:bg-[#864626] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-        <span>⬇ Instalar Aplicativo Agora</span>
-      </button>
+      <div class="p-6 space-y-4">
+        <button type="button" onclick="triggerNativeInstall()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-paca-terra hover:bg-[#864626] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"/>
+          </svg>
+          <span>Instalar Aplicativo Agora</span>
+        </button>
 
-      <div id="install-fallback-instructions" class="space-y-2.5 text-xs text-stone-700">
-        <div class="bg-white/80 rounded-2xl p-3.5 border border-paca-sand/60">
-          <p class="font-bold text-paca-brown mb-1">No Android (Chrome):</p>
+        <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 space-y-1.5 text-xs text-stone-700">
+          <p class="font-bold text-paca-brown">No Android (Chrome):</p>
           <p>Toque nos <strong>3 pontinhos (⋮)</strong> no topo direito → <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.</p>
         </div>
-        <div class="bg-white/80 rounded-2xl p-3.5 border border-paca-sand/60">
-          <p class="font-bold text-paca-brown mb-1">No iPhone / iPad (Safari):</p>
+
+        <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 space-y-1.5 text-xs text-stone-700">
+          <p class="font-bold text-paca-brown">No iPhone / iPad (Safari):</p>
           <p>Toque em <strong>Compartilhar (□↑)</strong> na barra inferior → <strong>Adicionar à Tela de Início</strong>.</p>
         </div>
       </div>
@@ -957,7 +1107,10 @@
             </div>
 
             <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
-              <span class="text-paca-terra font-semibold">📍 ${escapeHtml(book.estante)} • Prat. ${book.prateleira}</span>
+              <span class="inline-flex items-center gap-1 text-paca-terra font-semibold">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+                <span>${escapeHtml(book.estante)} • Prat. ${book.prateleira}</span>
+              </span>
               <span class="font-bold px-2.5 py-0.5 rounded-full ${
                 avail > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
               }">
@@ -972,31 +1125,84 @@
     function openBookDetail(bookId) {
       const book = state.books.find(b => String(b.id) === String(bookId));
       if (!book) return;
+      const style = SECTION_STYLES[book.secao] || { color: '#4E3E28', prefix: 'LIV' };
       const total = Math.max(1, Number(book.total) || 1);
       const avail = Math.max(0, total - (Number(book.emprestados) || 0));
 
       document.getElementById('detail-badge-secao').textContent = book.secao;
       document.getElementById('detail-titulo').textContent = book.titulo;
       document.getElementById('detail-autor').textContent = book.autor;
-      document.getElementById('detail-codigo').textContent = book.codigo;
+      document.getElementById('detail-spine-code').textContent = book.codigo;
+      document.getElementById('detail-spine-box').style.backgroundColor = style.color;
       document.getElementById('detail-local').textContent = `${book.estante} • Prateleira ${book.prateleira}`;
+
       const dispEl = document.getElementById('detail-disp');
-      dispEl.textContent = avail > 0 ? `${avail} de ${total} disponível` : 'Todos emprestados no momento';
-      dispEl.className = `font-bold text-sm mt-0.5 ${avail > 0 ? 'text-emerald-700' : 'text-amber-700'}`;
+      dispEl.textContent = avail > 0 ? `✓ ${avail} de ${total} disponível` : 'Emprestado no momento';
+      dispEl.className = `inline-block text-xs font-bold px-3 py-1.5 rounded-full ${
+        avail > 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'
+      }`;
       document.getElementById('detail-sinopse').textContent = book.sinopse || 'Obra catalogada no acervo do Centro Universitário do Pacaembu.';
 
       const mapEl = document.getElementById('detail-shelf-map');
-      mapEl.innerHTML = ['Estante 1', 'Estante 2', 'Estante 3'].map(est => {
+      mapEl.innerHTML = ['Estante 1', 'Estante 2', 'Estante 3'].map((est, estIdx) => {
         const isTargetEst = book.estante === est;
+        const bookSpinePalette = ['#6B4423', '#8C5A32', '#4E3E28', '#7A3E26', '#5C4328'];
         const shelves = Array.from({ length: 10 }, (_, idx) => {
           const p = idx + 1;
           const active = isTargetEst && Number(book.prateleira) === p;
-          return `<div class="h-2 rounded-xs ${active ? 'bg-paca-terra ring-2 ring-paca-terra/40' : 'bg-stone-200'}" title="Prateleira ${p}"></div>`;
+          // Pequenos volumes decorativos nas prateleiras para parecer uma estante real
+          const booksPattern = [0, 1, 2, 3, 4].map((bIdx) => {
+            const isHighlightedBook = active && bIdx === 2;
+            const c = isHighlightedBook ? '#9E5632' : bookSpinePalette[(estIdx + p + bIdx) % bookSpinePalette.length];
+            const hClass = bIdx % 2 === 0 ? 'h-3.5' : 'h-3';
+            return isHighlightedBook
+              ? `<span class="w-2.5 h-4 rounded-t-[2px] bg-paca-terra ring-1 ring-amber-300 shadow-xs -translate-y-0.5 transition-all" title="${escapeHtml(book.codigo)}"></span>`
+              : `<span style="background-color:${c}" class="w-1.5 ${hClass} rounded-t-[1px] ${active ? 'opacity-55' : 'opacity-25'}"></span>`;
+          }).join('');
+
+          return `
+            <div class="group relative flex items-center gap-1.5 px-1.5 py-0.5 rounded-md transition ${
+              active
+                ? 'bg-gradient-to-r from-amber-100/95 via-orange-50 to-amber-100/95 ring-1 ring-paca-terra shadow-xs'
+                : 'hover:bg-stone-100/70'
+            }">
+              <span class="text-[9px] w-3.5 text-right font-mono shrink-0 ${
+                active ? 'text-paca-terra font-extrabold' : 'text-stone-400'
+              }">${p}</span>
+              <div class="flex-1 flex flex-col justify-end pt-1">
+                <div class="flex items-end justify-center gap-[2px] px-1">
+                  ${booksPattern}
+                </div>
+                <!-- Prateleira de madeira -->
+                <div class="h-[3px] w-full rounded-full ${
+                  active ? 'bg-paca-terra' : 'bg-[#C9B393]/70'
+                }"></div>
+              </div>
+            </div>
+          `;
         }).join('');
+
         return `
-          <div class="p-2.5 rounded-xl border ${isTargetEst ? 'border-paca-terra bg-paca-cream' : 'border-stone-200 bg-stone-50/60'}">
-            <p class="text-[11px] font-bold text-center mb-1.5 ${isTargetEst ? 'text-paca-terra' : 'text-stone-500'}">${est}</p>
-            <div class="space-y-1">${shelves}</div>
+          <div class="rounded-2xl overflow-hidden border transition ${
+            isTargetEst
+              ? 'border-paca-terra bg-[#FDF9F1] shadow-md ring-2 ring-paca-terra/15'
+              : 'border-stone-200/90 bg-stone-50/60 opacity-80'
+          }">
+            <!-- Cornija superior de madeira da estante -->
+            <div class="px-2 py-1.5 text-center border-b ${
+              isTargetEst
+                ? 'bg-paca-brown text-white border-paca-gold/50'
+                : 'bg-stone-200/70 text-stone-600 border-stone-200'
+            }">
+              <p class="text-[11px] font-bold tracking-wide">${est}</p>
+              ${isTargetEst ? `<p class="text-[9px] text-paca-sand font-semibold">Prateleira ${book.prateleira}</p>` : '<p class="text-[9px] opacity-60">•</p>'}
+            </div>
+            <!-- Corpo interno da estante -->
+            <div class="p-1.5 sm:p-2 space-y-1 border-x-[3px] border-b-[4px] ${
+              isTargetEst ? 'border-[#8C6D46]/40' : 'border-stone-300/40'
+            }">
+              ${shelves}
+            </div>
           </div>
         `;
       }).join('');
@@ -1006,98 +1212,93 @@
 
     // ==================== CONSULTOR LITERÁRIO INTELIGENTE ====================
     function applyMoodPreset(text) {
-      const el = document.getElementById('ai-mood-input');
-      if (el) el.value = text;
-      runLiteraryAdvisor();
+      const input = document.getElementById('ai-mood-input');
+      if (input) {
+        input.value = text;
+        runLiteraryAdvisor();
+      }
     }
 
     function runLiteraryAdvisor() {
-      const raw = (document.getElementById('ai-mood-input')?.value || '').trim().toLowerCase();
+      const prompt = (document.getElementById('ai-mood-input')?.value || '').trim().toLowerCase();
       const box = document.getElementById('ai-recommendation-box');
       if (!box) return;
+      if (!prompt) {
+        showToast('Descreva o tema ou o que você gostaria de ler.');
+        return;
+      }
 
-      const words = raw.split(/\s+/).filter(w => w.length > 2);
+      const stopWords = new Set(['quero', 'preciso', 'sobre', 'para', 'livros', 'livro', 'uma', 'uns', 'com', 'dos', 'das', 'que', 'mais', 'ler', 'hoje', 'busco', 'entender']);
+      const keywords = prompt
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .split(/[^a-z0-9]+/)
+        .filter(w => w.length >= 3 && !stopWords.has(w));
+
       const scored = state.books.map(book => {
-        const hay = `${book.titulo} ${book.autor} ${book.secao} ${book.sinopse || ''}`.toLowerCase();
+        const hay = `${book.titulo} ${book.autor} ${book.secao} ${book.sinopse || ''}`
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         let score = 0;
-        words.forEach(w => { if (hay.includes(w)) score += 3; });
-        if ((book.total - book.emprestados) > 0) score += 1;
+        for (const kw of keywords) {
+          if (hay.includes(kw)) score += 3;
+        }
+        if ((book.total - (book.emprestados || 0)) > 0) score += 1;
         return { book, score };
-      }).sort((a, b) => b.score - a.score);
+      }).filter(item => item.score > 1).sort((a, b) => b.score - a.score);
 
-      const picks = scored.slice(0, 3).map(s => s.book);
+      const picks = (scored.length ? scored : state.books.slice(0, 3).map(book => ({ book, score: 1 }))).slice(0, 3);
+
       box.classList.remove('hidden');
       box.innerHTML = `
-        <p class="text-[11px] font-bold uppercase tracking-wider text-paca-terra">Sugestões do Acervo:</p>
-        <div class="space-y-1.5">
-          ${picks.map(b => `
-            <button type="button" onclick="openBookDetail('${escapeHtml(b.id)}')"
-              class="w-full text-left p-2.5 rounded-xl bg-white hover:bg-paca-stone/60 border border-paca-sand/70 flex items-center justify-between gap-2 transition">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-paca-terra">Sugestões do Nosso Acervo:</p>
+        <div class="space-y-2">
+          ${picks.map(({ book }) => `
+            <div onclick="openBookDetail('${escapeHtml(book.id)}')"
+              class="p-2.5 rounded-xl bg-white hover:bg-paca-stone/60 border border-paca-sand/80 cursor-pointer transition flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <p class="text-xs font-bold text-paca-ink truncate">${escapeHtml(b.titulo)}</p>
-                <p class="text-[11px] text-stone-500 truncate">${escapeHtml(b.autor)}</p>
+                <p class="font-bold text-xs text-paca-ink truncate">${escapeHtml(book.titulo)}</p>
+                <p class="text-[11px] text-stone-500 truncate">${escapeHtml(book.autor)} • ${escapeHtml(book.estante)}, Prat. ${book.prateleira}</p>
               </div>
-              <span class="text-[10px] font-bold text-paca-terra shrink-0">${escapeHtml(b.estante)} • P.${b.prateleira}</span>
-            </button>
+              <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-paca-cream text-paca-terra shrink-0">${escapeHtml(book.codigo)}</span>
+            </div>
           `).join('')}
         </div>
       `;
     }
 
-    // ==================== AUTENTICAÇÃO EQUIPE (SHA-256) ====================
-    function switchView(view) {
-      document.getElementById('view-reader').classList.toggle('hidden', view !== 'reader');
-      document.getElementById('view-librarian').classList.toggle('hidden', view !== 'librarian');
-      document.getElementById('btn-role-label').textContent = view === 'librarian' ? 'Catálogo' : 'Equipe';
-      if (view === 'librarian') {
-        renderAdminBooks();
-        autoSuggestCode();
-        loadSavedSpreadsheet();
-        renderQrPoster();
-        const savedKey = localStorage.getItem(STORAGE_KEYS.geminiKey) || '';
-        const keyInput = document.getElementById('gemini-key-input');
-        if (keyInput && savedKey) keyInput.value = savedKey;
-      }
-    }
-
+    // ==================== ACESSO E PAINEL DO BIBLIOTECÁRIO ====================
     function handleRoleButtonClick() {
-      const libVisible = !document.getElementById('view-librarian').classList.contains('hidden');
-      if (libVisible) {
-        switchView('reader');
-      } else if (state.isLibrarian) {
-        switchView('librarian');
+      if (state.isLibrarian) {
+        const isCurrentlyAdmin = !document.getElementById('view-librarian').classList.contains('hidden');
+        switchView(isCurrentlyAdmin ? 'reader' : 'librarian');
       } else {
-        document.getElementById('login-error-msg').classList.add('hidden');
-        document.getElementById('librarian-pin-input').value = '';
-        document.getElementById('modal-login').classList.remove('hidden');
+        document.getElementById('login-error-msg')?.classList.add('hidden');
+        const pinInput = document.getElementById('librarian-pin-input');
+        if (pinInput) pinInput.value = '';
+        document.getElementById('modal-login')?.classList.remove('hidden');
+        setTimeout(() => pinInput?.focus(), 100);
       }
     }
 
-    async function sha256Hex(text) {
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      return '';
-    }
-
-    async function handleLibrarianLogin(e) {
+    function handleLibrarianLogin(e) {
       e.preventDefault();
-      const errEl = document.getElementById('login-error-msg');
-      if (Date.now() < loginLockUntil) {
-        const secs = Math.ceil((loginLockUntil - Date.now()) / 1000);
-        errEl.textContent = `Muitas tentativas. Aguarde ${secs}s para tentar novamente.`;
-        errEl.classList.remove('hidden');
+      const now = Date.now();
+      const errBox = document.getElementById('login-error-msg');
+      if (now < loginLockUntil) {
+        const secs = Math.ceil((loginLockUntil - now) / 1000);
+        if (errBox) {
+          errBox.textContent = `Muitas tentativas. Aguarde ${secs}s para tentar novamente.`;
+          errBox.classList.remove('hidden');
+        }
         return;
       }
-      const val = document.getElementById('librarian-pin-input').value.trim().toUpperCase();
-      const expectedHash = await sha256Hex(LIBRARIAN_PIN_PLAIN);
-      const enteredHash = await sha256Hex(val);
-      const isValid = (expectedHash && enteredHash) ? (enteredHash === expectedHash) : (val === LIBRARIAN_PIN_PLAIN);
-      if (isValid) {
+
+      const typed = (document.getElementById('librarian-pin-input')?.value || '').trim().toUpperCase();
+      if (typed === LIBRARIAN_PIN_PLAIN) {
         loginAttemptsCount = 0;
         state.isLibrarian = true;
         sessionStorage.setItem(STORAGE_KEYS.adminAuth, '1');
+        document.getElementById('btn-role-label').textContent = 'Painel';
         closeModal('modal-login');
         switchView('librarian');
         showToast('Bem-vindo ao Painel da Biblioteca Pacaembu!');
@@ -1105,19 +1306,41 @@
         loginAttemptsCount++;
         if (loginAttemptsCount >= 5) {
           loginLockUntil = Date.now() + 60000;
-          errEl.textContent = 'Bloqueado por 60 segundos após 5 tentativas incorretas.';
-        } else {
-          errEl.textContent = 'Senha incorreta. Tente novamente.';
+          loginAttemptsCount = 0;
         }
-        errEl.classList.remove('hidden');
+        if (errBox) {
+          errBox.textContent = 'Senha incorreta. Verifique a senha institucional da equipe.';
+          errBox.classList.remove('hidden');
+        }
       }
     }
 
     function logoutLibrarian() {
       state.isLibrarian = false;
       sessionStorage.removeItem(STORAGE_KEYS.adminAuth);
+      document.getElementById('btn-role-label').textContent = 'Equipe';
       switchView('reader');
       showToast('Sessão da equipe encerrada.');
+    }
+
+    function switchView(viewName) {
+      const readerEl = document.getElementById('view-reader');
+      const libEl = document.getElementById('view-librarian');
+      if (viewName === 'librarian' && state.isLibrarian) {
+        readerEl?.classList.add('hidden');
+        libEl?.classList.remove('hidden');
+        renderAdminBooks();
+        autoSuggestCode();
+        loadSavedSpreadsheet();
+        const savedKey = localStorage.getItem(STORAGE_KEYS.geminiKey) || '';
+        const keyInput = document.getElementById('gemini-key-input');
+        if (keyInput && savedKey) keyInput.value = savedKey;
+        renderQrPoster();
+      } else {
+        libEl?.classList.add('hidden');
+        readerEl?.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchAdminTab(tab) {
@@ -1126,58 +1349,88 @@
         const btn = document.getElementById(`tab-btn-${t}`);
         if (btn) {
           btn.className = t === tab
-            ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paca-brown text-white shadow-sm shrink-0'
-            : 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0';
+            ? 'admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-paca-brown text-white shadow-sm shrink-0'
+            : 'admin-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-paca-brown border border-paca-sand/80 hover:bg-paca-stone shrink-0';
         }
       });
+      if (tab === 'settings') renderQrPoster();
     }
 
-    // ==================== GESTÃO DE EMPRÉSTIMOS ====================
     function renderAdminBooks() {
       const list = document.getElementById('admin-books-list');
-      const badges = document.getElementById('admin-summary-badges');
-      const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
-      if (!list) return;
+      const kpiBox = document.getElementById('admin-kpi-cards');
+      const query = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
 
-      const totalCopies = state.books.reduce((a, b) => a + (b.total || 1), 0);
-      const loanedCopies = state.books.reduce((a, b) => a + (b.emprestados || 0), 0);
-      if (badges) {
-        badges.innerHTML = `
-          <span class="px-3 py-1.5 rounded-full bg-paca-cream text-paca-brown">${totalCopies} exemplares</span>
-          <span class="px-3 py-1.5 rounded-full bg-amber-50 text-amber-800">${loanedCopies} emprestados</span>
+      const totalWorks = state.books.length;
+      const totalCopies = state.books.reduce((s, b) => s + (Number(b.total) || 1), 0);
+      const totalLoaned = state.books.reduce((s, b) => s + (Number(b.emprestados) || 0), 0);
+      const totalAvail = Math.max(0, totalCopies - totalLoaned);
+
+      if (kpiBox) {
+        kpiBox.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 shadow-xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Títulos Catalogados</p>
+            <p class="font-serif-title text-2xl font-bold text-paca-ink mt-1">${totalWorks}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 shadow-xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Total de Exemplares</p>
+            <p class="font-serif-title text-2xl font-bold text-paca-brown mt-1">${totalCopies}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 shadow-xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Disponíveis na Sala</p>
+            <p class="font-serif-title text-2xl font-bold text-emerald-700 mt-1">${totalAvail}</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-paca-sand/70 shadow-xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-paca-terra">Emprestados</p>
+            <p class="font-serif-title text-2xl font-bold text-paca-terra mt-1">${totalLoaned}</p>
+          </div>
         `;
       }
 
-      const items = state.books.filter(b =>
-        !q || `${b.titulo} ${b.autor} ${b.codigo}`.toLowerCase().includes(q)
-      );
+      if (!list) return;
+      const filtered = state.books.filter(b => {
+        if (!query) return true;
+        return `${b.titulo} ${b.autor} ${b.codigo} ${b.secao} ${b.estante}`.toLowerCase().includes(query);
+      });
 
-      list.innerHTML = items.map(b => {
-        const total = Math.max(1, Number(b.total) || 1);
-        const loaned = Math.max(0, Number(b.emprestados) || 0);
+      if (!filtered.length) {
+        list.innerHTML = `<p class="py-8 text-center text-xs sm:text-sm text-stone-500">Nenhum livro encontrado para este filtro.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(book => {
+        const style = SECTION_STYLES[book.secao] || { color: '#4E3E28', prefix: 'LIV' };
+        const total = Math.max(1, Number(book.total) || 1);
+        const loaned = Math.max(0, Number(book.emprestados) || 0);
         const avail = Math.max(0, total - loaned);
         return `
           <div class="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-paca-cream text-paca-brown">${escapeHtml(b.codigo)}</span>
-                <span class="text-xs text-paca-terra font-semibold">${escapeHtml(b.estante)} • Prat. ${b.prateleira}</span>
+            <div class="flex items-center gap-3 min-w-0">
+              <div style="background-color:${style.color}"
+                class="w-10 h-14 rounded-lg text-white flex items-center justify-center text-[9px] font-extrabold shrink-0 text-center px-1 shadow-xs">
+                ${escapeHtml(book.codigo)}
               </div>
-              <p class="font-bold text-sm text-paca-ink mt-1 truncate">${escapeHtml(b.titulo)}</p>
-              <p class="text-xs text-stone-500 truncate">${escapeHtml(b.autor)} • ${avail}/${total} disponíveis</p>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-paca-ink truncate">${escapeHtml(book.titulo)}</p>
+                <p class="text-xs text-stone-500 truncate">${escapeHtml(book.autor)} • <span class="text-paca-terra font-semibold">${escapeHtml(book.estante)}, Prat. ${book.prateleira}</span></p>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="adjustLoan('${escapeHtml(b.id)}', 1)" ${avail <= 0 ? 'disabled' : ''}
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 disabled:opacity-40">
+
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${avail > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}">
+                ${avail}/${total} disp.
+              </span>
+              <button type="button" onclick="adjustLoan('${escapeHtml(book.id)}', 1)" ${avail <= 0 ? 'disabled' : ''}
+                class="px-3 py-1.5 rounded-xl bg-paca-brown text-white text-xs font-semibold hover:bg-paca-dark disabled:opacity-40 transition">
                 Emprestar
               </button>
-              <button type="button" onclick="adjustLoan('${escapeHtml(b.id)}', -1)" ${loaned <= 0 ? 'disabled' : ''}
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 disabled:opacity-40">
+              <button type="button" onclick="adjustLoan('${escapeHtml(book.id)}', -1)" ${loaned <= 0 ? 'disabled' : ''}
+                class="px-3 py-1.5 rounded-xl bg-paca-stone text-paca-brown text-xs font-semibold hover:bg-paca-sand/60 disabled:opacity-40 transition">
                 Devolver
               </button>
-              <button type="button" onclick="deleteBookFromCloud('${escapeHtml(b.id)}')"
-                class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50" title="Excluir obra">
-                🗑️
+              <button type="button" onclick="deleteBookFromCloud('${escapeHtml(book.id)}')" title="Remover obra"
+                class="p-2 rounded-xl text-stone-400 hover:text-red-700 hover:bg-red-50 transition">
+                ✕
               </button>
             </div>
           </div>
@@ -1359,7 +1612,7 @@
       if (state.spreadsheetRows.length > 0) {
         banner.classList.remove('hidden');
         importBtn?.classList.remove('hidden');
-        text.textContent = `📊 Planilha carregada: ${state.spreadsheetRows.length} livros prontos para cruzamento automático com as fotos das prateleiras.`;
+        text.textContent = `Planilha carregada: ${state.spreadsheetRows.length} livros prontos para cruzamento automático com as fotos das prateleiras.`;
       } else {
         banner.classList.add('hidden');
         importBtn?.classList.add('hidden');
@@ -1604,8 +1857,50 @@ Responda APENAS com um array JSON puro no formato:
       }
     }
 
+    // Converte icone-pacaembu.jpeg em PNG 192x192 e 512x512 via Blob URL (suportado pelo Chrome para instalação nativa 1-clique)
+    function buildPngManifestFromHouseIcon() {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const toPngBlobUrl = (size) => new Promise((resolve) => {
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, size, size);
+            c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : c.toDataURL('image/png')), 'image/png');
+          });
+          Promise.all([toPngBlobUrl(192), toPngBlobUrl(512)]).then(([png192, png512]) => {
+            document.getElementById('dynamic-favicon')?.setAttribute('href', png192);
+            document.getElementById('dynamic-apple-icon')?.setAttribute('href', png512);
+            const manifestObj = {
+              id: '/Biblioteca-Paca/',
+              name: 'Biblioteca Pacaembu — Centro Universitário do Pacaembu',
+              short_name: 'Biblioteca Pacaembu',
+              description: 'Catálogo e localização do acervo da Biblioteca do Centro Universitário do Pacaembu',
+              start_url: LIVE_SITE_URL,
+              scope: LIVE_SITE_URL,
+              display: 'standalone',
+              orientation: 'portrait',
+              background_color: '#FAF6EE',
+              theme_color: '#4E3E28',
+              icons: [
+                { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any' }
+              ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            document.getElementById('dynamic-manifest')?.setAttribute('href', URL.createObjectURL(manifestBlob));
+          });
+        } catch (e) {}
+      };
+      img.src = './icone-pacaembu.jpeg';
+    }
+
     // ==================== INICIALIZAÇÃO ====================
     window.addEventListener('DOMContentLoaded', () => {
+      buildPngManifestFromHouseIcon();
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
