@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Biblioteca Pacaembu" />
-  <link id="pwa-manifest" rel="manifest" href="" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" href="" />
-  <link id="pwa-favicon" rel="icon" type="image/png" href="" />
+  <link id="pwa-manifest" rel="manifest" href="./manifest.json" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="./icone-pacaembu.jpeg" />
+  <link id="pwa-favicon" rel="icon" type="image/jpeg" href="./icone-pacaembu.jpeg" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -909,25 +909,26 @@
 
       <!-- Prévia do Ícone da Casa que vai para a Tela Inicial -->
       <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-stone-200">
-        <img id="install-icon-preview" src="" alt="Ícone Biblioteca Pacaembu" class="w-16 h-16 rounded-2xl border border-stone-300 shadow-xs shrink-0 object-cover" />
+        <img id="install-icon-preview" src="./icone-pacaembu.jpeg" alt="Ícone Biblioteca Pacaembu" class="w-16 h-16 rounded-2xl border border-stone-300 shadow-xs shrink-0 object-cover" />
         <div class="text-xs leading-relaxed">
           <p class="font-bold text-[#3A2A1E] text-sm">Biblioteca Pacaembu</p>
           <p class="text-muted">Atalho direto com a ilustração da casa na tela inicial do seu celular.</p>
         </div>
       </div>
 
-      <button id="btn-native-install" onclick="triggerNativeInstall()" class="hidden w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-semibold shadow-md transition">
-        Instalar Aplicativo Agora
+      <button id="btn-native-install" onclick="triggerNativeInstall()" class="w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracottaHover text-white text-sm font-semibold shadow-md transition flex items-center justify-center gap-2">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Instalar Aplicativo Agora</span>
       </button>
 
-      <div class="space-y-3 text-xs text-ink leading-relaxed">
+      <div id="install-fallback-instructions" class="hidden space-y-2.5 text-xs text-ink leading-relaxed">
         <div class="p-3.5 rounded-2xl bg-white border border-stone-200">
-          <p class="font-bold text-forest mb-1">Android (Chrome):</p>
-          <p>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador → toque em <strong>Adicionar à tela inicial</strong> (ou <strong>Instalar aplicativo</strong>).</p>
+          <p class="font-bold text-forest mb-1">No Android (Chrome):</p>
+          <p>Toque nos <strong>3 pontinhos (⋮)</strong> no topo direito → <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.</p>
         </div>
         <div class="p-3.5 rounded-2xl bg-white border border-stone-200">
-          <p class="font-bold text-forest mb-1">iPhone / iPad (Safari):</p>
-          <p>Toque no botão <strong>Compartilhar (□↑)</strong> na barra inferior → role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</p>
+          <p class="font-bold text-forest mb-1">No iPhone / iPad (Safari):</p>
+          <p>Toque em <strong>Compartilhar (□↑)</strong> na barra inferior → <strong>Adicionar à Tela de Início</strong>.</p>
         </div>
       </div>
     </div>
@@ -2591,8 +2592,8 @@ Retorne APENAS um JSON válido com a estrutura:
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
 
-        // Se o ícone pronto (icone-pacaembu.png / .jpg) estiver no repositório, usa ele diretamente
-        const readyIcon = await loadOptionalIconImage(['./icone-pacaembu.png', './icone-pacaembu.jpg']);
+        // Se o ícone pronto (icone-pacaembu.png / .jpg / .png.jpeg) estiver no repositório, usa ele diretamente
+        const readyIcon = await loadOptionalIconImage(['./icone-pacaembu.png', './icone-pacaembu.jpg', './icone-pacaembu.jpeg', './icone-pacaembu.png.jpeg']);
         if (readyIcon) {
           ctx.drawImage(readyIcon.img, 0, 0, 512, 512);
         } else {
@@ -2835,29 +2836,9 @@ Retorne APENAS um JSON válido com a estrutura:
         const previewEl = document.getElementById('install-icon-preview');
         if (previewEl) previewEl.src = iconUrl;
 
-        // Data URI (mais compatível com Chrome Android e Safari iOS do que blob:)
-        const manifest = {
-          name: 'Biblioteca Pacaembu — Centro Universitário do Pacaembu',
-          short_name: 'Biblioteca Pacaembu',
-          start_url: getPublicCatalogUrl(),
-          scope: './',
-          display: 'standalone',
-          orientation: 'portrait',
-          background_color: '#FAF6EE',
-          theme_color: '#4E3E28',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-          ]
-        };
-        document.getElementById('pwa-manifest').href =
-          'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-
-        // Registra Service Worker leve para habilitar instalação nativa no Chrome/Android
-        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-          const swCode = `self.addEventListener('fetch', function(e) {});`;
-          const swUrl = 'data:application/javascript;charset=utf-8,' + encodeURIComponent(swCode);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+        // Registra o Service Worker real (sw.js) para liberar o botão oficial de instalação no celular
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
         }
       } catch (_) {}
     }
@@ -2865,19 +2846,26 @@ Retorne APENAS um JSON válido com a estrutura:
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredInstallPrompt = e;
-      document.getElementById('btn-native-install')?.classList.remove('hidden');
     });
 
     function openInstallModal() {
+      document.getElementById('install-fallback-instructions')?.classList.add('hidden');
       document.getElementById('modal-install').classList.remove('hidden');
     }
 
     async function triggerNativeInstall() {
-      if (!state.deferredInstallPrompt) return;
-      state.deferredInstallPrompt.prompt();
-      await state.deferredInstallPrompt.userChoice;
-      state.deferredInstallPrompt = null;
-      closeModal('modal-install');
+      if (state.deferredInstallPrompt) {
+        state.deferredInstallPrompt.prompt();
+        const choice = await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+        if (choice?.outcome === 'accepted') {
+          closeModal('modal-install');
+        }
+      } else {
+        // Caso esteja no iPhone/Safari ou o navegador já tenha instalado, mostra os 2 passos rápidos
+        document.getElementById('install-fallback-instructions')?.classList.remove('hidden');
+        showToast('Siga o passo abaixo no menu do seu navegador para concluir a instalação.');
+      }
     }
 
     // ==================== INICIALIZAÇÃO ====================
