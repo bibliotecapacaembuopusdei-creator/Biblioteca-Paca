@@ -18,6 +18,7 @@
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -548,10 +549,31 @@
         <div>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-terracotta/10 text-terracotta mb-1">
             <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-            <span>Catalogação Rápida em Lote</span>
+            <span>Catalogação Rápida em Lote + Planilha Base</span>
           </span>
-          <h2 class="font-editorial text-xl font-bold text-forest">Fotografar Prateleira Inteira</h2>
-          <p class="text-xs text-muted mt-1">Tire 1 foto nítida das lombadas de uma prateleira inteira. A IA reconhece todos os títulos e autores de uma só vez para você revisar e salvar.</p>
+          <h2 class="font-editorial text-xl font-bold text-forest">Fotografar Prateleira Inteira (com Cruzamento de Planilha)</h2>
+          <p class="text-xs text-muted mt-1">Suba a planilha do Excel (opcional) como gabarito e tire 1 foto nítida das lombadas. A IA cruza cada livro com a planilha e, se algum não estiver na lista, preenche pelo nome lido na foto.</p>
+        </div>
+
+        <!-- Passo 0: Base de Dados da Planilha Excel / CSV -->
+        <div class="rounded-2xl bg-cream border border-stone-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <p class="text-xs font-bold text-forest flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-terracotta"></i>
+              <span>Base de Dados da Planilha (Excel .xlsx / .csv)</span>
+            </p>
+            <p id="spreadsheet-base-status" class="text-[11px] text-muted">Nenhuma planilha carregada ainda (a IA lerá direto da foto; quando tiver a planilha, suba aqui).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <label class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-forest text-xs font-semibold text-forest cursor-pointer transition flex items-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-terracotta"></i>
+              <span>Carregar Planilha</span>
+              <input id="spreadsheet-upload-input" type="file" accept=".xlsx,.xls,.csv" onchange="handleSpreadsheetBaseUpload(event)" class="hidden" />
+            </label>
+            <button type="button" id="btn-clear-spreadsheet" onclick="clearSpreadsheetBase()" class="hidden px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs text-muted hover:text-terracotta">
+              Limpar
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
@@ -952,7 +974,8 @@
       sections: 'acervovivo_sections_v3',
       requests: 'acervovivo_requests_v3',
       geminiKey: 'acervovivo_gemini_key_v1',
-      adminAuth: 'acervovivo_admin_auth_v1'
+      adminAuth: 'acervovivo_admin_auth_v1',
+      spreadsheetBase: 'acervovivo_spreadsheet_base_v1'
     };
 
     const SHELF_CONFIG = {
@@ -1560,6 +1583,7 @@
       if (tab === 'lote') {
         populateBookcaseSelect('batch-bookcase');
         populateShelfOptions('batch-bookcase', 'batch-shelf');
+        updateSpreadsheetBaseStatus();
       }
       if (tab === 'acervo') renderAdminBooksTable();
       if (tab === 'mapa') renderAdminShelvesMap();
@@ -1568,8 +1592,84 @@
       if (tab === 'qr') renderQrPoster();
     }
 
-    // ==================== CATALOGAÇÃO EM LOTE POR FOTO DA PRATELEIRA ====================
+    // ==================== CATALOGAÇÃO EM LOTE POR FOTO DA PRATELEIRA + PLANILHA ====================
     let batchDetectedBooks = [];
+    let spreadsheetBaseRecords = [];
+
+    try {
+      spreadsheetBaseRecords = JSON.parse(localStorage.getItem(STORAGE_KEYS.spreadsheetBase) || '[]');
+    } catch (_) {
+      spreadsheetBaseRecords = [];
+    }
+
+    function updateSpreadsheetBaseStatus() {
+      const el = document.getElementById('spreadsheet-base-status');
+      const clearBtn = document.getElementById('btn-clear-spreadsheet');
+      if (!el) return;
+      if (spreadsheetBaseRecords.length > 0) {
+        el.textContent = `${spreadsheetBaseRecords.length} livro(s) carregado(s) da planilha prontos para cruzamento automático com as fotos.`;
+        clearBtn?.classList.remove('hidden');
+      } else {
+        el.textContent = 'Nenhuma planilha carregada ainda (a IA lerá direto da foto; quando tiver a planilha, suba aqui).';
+        clearBtn?.classList.add('hidden');
+      }
+    }
+
+    function clearSpreadsheetBase() {
+      spreadsheetBaseRecords = [];
+      localStorage.removeItem(STORAGE_KEYS.spreadsheetBase);
+      updateSpreadsheetBaseStatus();
+      showToast('Planilha base removida.');
+    }
+
+    async function handleSpreadsheetBaseUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        if (!window.XLSX) {
+          showToast('Leitor de Excel ainda carregando. Tente novamente em 2 segundos.', true);
+          return;
+        }
+        const buffer = await file.arrayBuffer();
+        const workbook = XLSX.read(buffer, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+        const mapped = rows.map(r => {
+          const keys = Object.keys(r);
+          const findVal = (patterns) => {
+            const k = keys.find(key => patterns.some(p => normalizeText(key).includes(p)));
+            return k ? String(r[k] || '').trim() : '';
+          };
+          const title = findVal(['titulo', 'title', 'obra', 'livro', 'nome']);
+          const author = findVal(['autor', 'author', 'escritor']);
+          const section = findVal(['secao', 'categoria', 'assunto', 'tema', 'area']);
+          const copiesRaw = findVal(['exemplar', 'qtd', 'quantidade', 'copia', 'total']);
+          const isbn = findVal(['isbn', 'codigo']);
+          return {
+            title,
+            author,
+            section,
+            isbn,
+            copies: Math.max(1, parseInt(copiesRaw, 10) || 1)
+          };
+        }).filter(item => item.title.length >= 2);
+
+        if (mapped.length === 0) {
+          showToast('Não encontrei colunas de Título/Obra nesta planilha.', true);
+          return;
+        }
+
+        spreadsheetBaseRecords = mapped;
+        localStorage.setItem(STORAGE_KEYS.spreadsheetBase, JSON.stringify(mapped));
+        updateSpreadsheetBaseStatus();
+        showToast(`${mapped.length} livros importados da planilha como base para a IA!`);
+      } catch (err) {
+        showToast('Erro ao ler a planilha Excel/CSV.', true);
+      } finally {
+        event.target.value = '';
+      }
+    }
 
     async function analyzeShelfPhotoBatch(event) {
       const file = event.target.files?.[0];
@@ -1587,15 +1687,27 @@
         return;
       }
 
-      statusBox.textContent = 'Analisando todas as lombadas da prateleira em alta definição com Gemini IA...';
+      statusBox.textContent = spreadsheetBaseRecords.length > 0
+        ? `Analisando lombadas em HD e cruzando com os ${spreadsheetBaseRecords.length} livros da planilha...`
+        : 'Analisando todas as lombadas da prateleira em alta definição com Gemini IA...';
 
       try {
         const hdDataUrl = await compressImageFile(file, 1600, 0.88);
         const base64Data = hdDataUrl.split(',')[1];
         const sectionListText = state.sections.map(s => `${s.id} (${s.name})`).join(', ');
 
+        const baseCatalogContext = spreadsheetBaseRecords.length > 0
+          ? `\nBASE DE DADOS OFICIAL DA PLANILHA (use como referência prioritária para corrigir nomes, autores e exemplares quando houver correspondência):\n${
+              spreadsheetBaseRecords.slice(0, 600).map(r => `- "${r.title}" | Autor: ${r.author || '?'} | Seção: ${r.section || '?'} | Ex: ${r.copies}`).join('\n')
+            }\n`
+          : '';
+
         const promptText = `Você é um bibliotecário catalogando uma prateleira inteira a partir da foto das lombadas dos livros (da esquerda para a direita).
 Identifique TODOS os livros visíveis na prateleira. Se houver exemplares repetidos iguais lado a lado, agrupe em um item aumentando "exemplares".
+${baseCatalogContext}
+REGRAS:
+1. Se o livro da lombada corresponder a um item da BASE DE DADOS OFICIAL DA PLANILHA acima, preencha com o título oficial e autor da planilha e marque "origem": "planilha".
+2. Caso o livro da foto NÃO esteja na planilha (ou não haja planilha), preencha normalmente com o título e autor lidos da lombada/capa e marque "origem": "foto".
 Retorne APENAS um JSON válido com a estrutura:
 {
   "livros": [
@@ -1604,6 +1716,7 @@ Retorne APENAS um JSON válido com a estrutura:
       "autor": "Nome completo do autor (se não estiver na lombada, deduza pela obra conhecida; se impossível, escreva 'Autor a conferir')",
       "secao_id": "escolha o melhor ID entre [${sectionListText}]",
       "exemplares": 1,
+      "origem": "planilha ou foto",
       "resumo": "Breve descrição de 1 frase sobre o livro",
       "indicacao": "Indicação de leitura de 1 frase"
     }
@@ -1647,17 +1760,36 @@ Retorne APENAS um JSON válido com a estrutura:
           return;
         }
 
-        batchDetectedBooks = parsed.livros.map((item, idx) => ({
-          selected: true,
-          title: item.titulo || `Livro ${idx + 1}`,
-          author: item.autor || 'Autor a conferir',
-          sectionId: state.sections.some(s => s.id === item.secao_id) ? item.secao_id : guessSectionFromText(`${item.titulo} ${item.autor}`),
-          copies: Math.max(1, Number(item.exemplares) || 1),
-          summary: item.resumo || '',
-          recommendation: item.indicacao || ''
-        }));
+        batchDetectedBooks = parsed.livros.map((item, idx) => {
+          // Faz também um reforço local caso a planilha tenha sido carregada e o título coincida
+          const normTitle = normalizeText(item.titulo || '');
+          const exactSheetMatch = spreadsheetBaseRecords.find(r => {
+            const rt = normalizeText(r.title);
+            return rt && normTitle && (rt === normTitle || rt.includes(normTitle) || normTitle.includes(rt));
+          });
 
-        statusBox.textContent = `Pronto! ${batchDetectedBooks.length} obra(s) reconhecida(s) na prateleira. Revise rapidamente abaixo e clique em "Salvar Selecionados no Acervo".`;
+          const finalTitle = exactSheetMatch?.title || item.titulo || `Livro ${idx + 1}`;
+          const finalAuthor = exactSheetMatch?.author || item.autor || 'Autor a conferir';
+          const isFromSheet = Boolean(exactSheetMatch) || item.origem === 'planilha';
+
+          return {
+            selected: true,
+            fromSheet: isFromSheet,
+            title: finalTitle,
+            author: finalAuthor,
+            sectionId: state.sections.some(s => s.id === item.secao_id)
+              ? item.secao_id
+              : guessSectionFromText(`${finalTitle} ${finalAuthor} ${exactSheetMatch?.section || ''}`),
+            copies: Math.max(1, Number(exactSheetMatch?.copies || item.exemplares) || 1),
+            summary: item.resumo || '',
+            recommendation: item.indicacao || ''
+          };
+        });
+
+        const matchedCount = batchDetectedBooks.filter(b => b.fromSheet).length;
+        statusBox.textContent = spreadsheetBaseRecords.length > 0
+          ? `Pronto! ${batchDetectedBooks.length} obra(s) identificada(s) (${matchedCount} cruzada(s) com a planilha e ${batchDetectedBooks.length - matchedCount} lida(s) direto da foto).`
+          : `Pronto! ${batchDetectedBooks.length} obra(s) reconhecida(s) na prateleira. Revise rapidamente abaixo e clique em "Salvar Selecionados no Acervo".`;
         renderBatchResultsList();
         resultsWrap.classList.remove('hidden');
       } catch (err) {
@@ -1675,9 +1807,11 @@ Retorne APENAS um JSON válido com a estrutura:
 
       listEl.innerHTML = batchDetectedBooks.map((b, i) => `
         <div class="rounded-2xl bg-cream border border-stone-200 p-3.5 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
-          <div class="md:col-span-1 flex items-center gap-2">
+          <div class="md:col-span-2 flex items-center gap-2">
             <input type="checkbox" ${b.selected ? 'checked' : ''} onchange="batchDetectedBooks[${i}].selected = this.checked; document.getElementById('batch-count-label').textContent = batchDetectedBooks.filter(x => x.selected).length;" class="rounded border-stone-300 text-forest" />
-            <span class="text-xs font-mono text-muted">#${i + 1}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.fromSheet ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${b.fromSheet ? '✓ Planilha' : '+ Da foto'}
+            </span>
           </div>
           <div class="md:col-span-4">
             <input type="text" value="${escapeHtml(b.title)}" onchange="batchDetectedBooks[${i}].title = this.value" placeholder="Título" class="w-full rounded-lg bg-white border border-stone-200 px-2.5 py-1.5 text-xs font-semibold" />
@@ -1685,7 +1819,7 @@ Retorne APENAS um JSON válido com a estrutura:
           <div class="md:col-span-3">
             <input type="text" value="${escapeHtml(b.author)}" onchange="batchDetectedBooks[${i}].author = this.value" placeholder="Autor" class="w-full rounded-lg bg-white border border-stone-200 px-2.5 py-1.5 text-xs" />
           </div>
-          <div class="md:col-span-3">
+          <div class="md:col-span-2">
             <select onchange="batchDetectedBooks[${i}].sectionId = this.value" class="w-full rounded-lg bg-white border border-stone-200 px-2 py-1.5 text-xs">
               ${state.sections.map(s => `<option value="${s.id}" ${s.id === b.sectionId ? 'selected' : ''}>${escapeHtml(s.prefix)} — ${escapeHtml(s.name)}</option>`).join('')}
             </select>
