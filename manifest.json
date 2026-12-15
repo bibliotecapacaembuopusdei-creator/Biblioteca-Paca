@@ -1,0 +1,26 @@
+{
+"id": "/Biblioteca-Paca/",
+"name": "Biblioteca Pacaembu — Centro Universitário do Pacaembu",
+"short_name": "Biblioteca Pacaembu",
+"description": "Catálogo e localização do acervo da Biblioteca do Centro Universitário do Pacaembu",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#FAF6EE",
+"theme_color": "#4E3E28",
+"icons": [
+{
+"src": "./icone-pacaembu.jpeg",
+"sizes": "192x192",
+"type": "image/jpeg",
+"purpose": "any"
+},
+{
+"src": "./icone-pacaembu.jpeg",
+"sizes": "512x512",
+"type": "image/jpeg",
+"purpose": "any"
+}
+]
+}
